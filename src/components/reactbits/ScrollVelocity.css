@@ -1,0 +1,35 @@
+/* Adapted from React Bits. See LICENSE.md. */
+.rb-parallax {
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-scroller {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  text-align: center;
+  font-family: inherit;
+  font-size: clamp(2.25rem, 6vw, 6rem);
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.rb-scroller > span {
+  flex-shrink: 0;
+}
+
+/* Reduced-motion and pre-hydration content stays fully readable, not cropped. */
+.rb-parallax[data-static] .rb-scroller {
+  width: 100%;
+  white-space: normal;
+}
+.rb-parallax[data-static] .rb-scroller > span:first-child {
+  max-width: 100%;
+  white-space: normal;
+}
+.rb-parallax[data-static] .rb-scroller > span:nth-child(n + 2) {
+  display: none;
+}
+

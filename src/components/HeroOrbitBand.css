@@ -1,0 +1,81 @@
+.o-hero:has(.o-hero-orbit-band) {
+  overflow: clip;
+}
+
+.o-hero-orbit-band {
+  position: absolute;
+  z-index: 5;
+  bottom: -5px;
+  left: 50%;
+  width: 100vw;
+  height: clamp(80px, 7.7vw, 130px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Keep the floor anchored while the larger foreground surface drifts above it. */
+.o-hero-orbit-band::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 13px);
+  left: -16px;
+  right: -16px;
+  height: max(1200px, 100svh);
+  background: var(--coffee, #302322);
+}
+
+.o-hero-orbit-surface {
+  position: absolute;
+  z-index: 1;
+  inset: 0 -16px;
+}
+
+.o-hero-orbit-surface svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.o-hero-orbit-sweep {
+  fill: var(--coffee, #302322);
+}
+
+.o-hero-orbit-stripe {
+  fill: var(--ivory, #faf2e5);
+}
+
+.o-hero:has(.o-hero-orbit-band) .o-hero-bottom {
+  color: var(--ivory, #faf2e5);
+  border-top-color: transparent;
+}
+
+.o-hero:has(.o-hero-orbit-band) + .o-stack-ribbon {
+  background: var(--coffee, #302322);
+  color: var(--ivory, #faf2e5);
+}
+
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .o-hero-orbit-surface,
+  .o-hero:has(.o-hero-orbit-band) .o-planet-ring {
+    transition: translate 320ms cubic-bezier(.22, .65, .28, 1);
+  }
+}
+
+@media (max-width: 760px) {
+  .o-hero-orbit-band {
+    height: clamp(52px, 11vw, 70px);
+  }
+
+  .o-hero:has(.o-hero-orbit-band) :is(.o-hero-copy, .o-hero-side, .o-hero-copy h2 + p) {
+    color: var(--ivory, #faf2e5);
+  }
+
+  .o-hero:has(.o-hero-orbit-band) .o-hero-side .o-button {
+    background: var(--ivory, #faf2e5);
+    color: var(--coffee, #302322);
+  }
+
+  .o-hero:has(.o-hero-orbit-band) .o-available i {
+    background: var(--amber, #ff9d16);
+  }
+}

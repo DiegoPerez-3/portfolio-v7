@@ -1,0 +1,49 @@
+/* Adapted React Bits glare layer. Fine-pointer CSS only; no ongoing JS work. */
+.rb-glare-hover {
+  position: relative;
+  width: var(--rb-gh-width);
+  height: var(--rb-gh-height);
+  background: var(--rb-gh-bg);
+  border-radius: var(--rb-gh-radius);
+  box-shadow: inset 0 0 0 1px var(--rb-gh-border);
+  isolation: isolate;
+}
+.rb-glare-hover__light {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: var(--rb-gh-blend);
+  opacity: 0;
+}
+.rb-glare-hover__band {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: var(--rb-gh-size);
+  height: 300%;
+  background: var(--rb-gh-glare);
+  transform: translate3d(0, 0, 0) rotate(var(--rb-gh-angle));
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .rb-glare-hover:not([data-glare-disabled]):is(:hover, :focus-within)
+    > .rb-glare-hover__light {
+    opacity: 1;
+  }
+  .rb-glare-hover:not([data-glare-disabled]):is(:hover, :focus-within)
+    > .rb-glare-hover__light
+    > .rb-glare-hover__band {
+    animation: rb-glare-sweep var(--rb-gh-duration)
+      cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+}
+@keyframes rb-glare-sweep {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--rb-gh-angle));
+  }
+  to {
+    transform: translate3d(var(--rb-gh-travel), 0, 0) rotate(var(--rb-gh-angle));
+  }
+}
