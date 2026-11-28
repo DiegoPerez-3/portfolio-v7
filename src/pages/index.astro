@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import Portfolio from '../components/Portfolio';
+import PageScrollbar from '../components/PageScrollbar.astro';
 import portrait from '../assets/diego-character.png';
 import curious from '../assets/diego-curious.png';
 import wink from '../assets/diego-wink.png';
@@ -14,7 +15,7 @@ import '../styles/portfolio.css';
 const [portraitImage, curiousImage, winkImage, ...projectImages] = await Promise.all([
   getImage({ src: portrait, width: 800, format: 'webp', quality: 90 }),
   getImage({ src: curious, width: 800, format: 'webp', quality: 90 }),
-  getImage({ src: wink, width: 480, format: 'webp', quality: 90 }),
+  getImage({ src: wink, width: 800, format: 'webp', quality: 90 }),
   ...[pos, hub, voz].map(src => getImage({ src, width: 800, format: 'webp', quality: 85 })),
 ]);
 const images = { portrait: portraitImage.src, curious: curiousImage.src, wink: winkImage.src, projects: projectImages.map(image => image.src) };
@@ -36,6 +37,6 @@ const description = 'Diego Pérez, desarrollador full stack en Argentina. Produc
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href={portraitImage.src} />
   </head>
-  <body><Portfolio images={images} client:load /></body>
+  <body><Portfolio images={images} client:load /><PageScrollbar /></body>
 </html>
 

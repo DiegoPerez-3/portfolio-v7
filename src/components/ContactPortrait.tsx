@@ -10,10 +10,10 @@ const subscribeHover = (notify: () => void) => {
 const readHover = () => window.matchMedia(hoverQuery).matches;
 const serverHover = () => false;
 
-type ContactPortraitProps = { paused: boolean; portraitSrc: string; winkSrc?: string };
+type ContactPortraitProps = { paused: boolean; portraitSrc: string; winkSrc?: string; invited?: boolean };
 
 /** Decorative, event-driven expression change. There is no timer or RAF loop. */
-export default function ContactPortrait({ paused, portraitSrc, winkSrc }: ContactPortraitProps) {
+export default function ContactPortrait({ paused, portraitSrc, winkSrc, invited = false }: ContactPortraitProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const normalRef = useRef<HTMLImageElement>(null);
   const winkRef = useRef<HTMLImageElement>(null);
@@ -27,7 +27,7 @@ export default function ContactPortrait({ paused, portraitSrc, winkSrc }: Contac
   const reduceMotion = useMotionPreference();
   const fineHover = useSyncExternalStore(subscribeHover, readHover, serverHover);
   const enabled = !paused && !reduceMotion && fineHover && visible && tabVisible;
-  const active = enabled && hovered && normalReady === portraitSrc && Boolean(winkSrc) && winkReady === winkSrc;
+  const active = enabled && (hovered || invited) && normalReady === portraitSrc && Boolean(winkSrc) && winkReady === winkSrc;
 
   const decodeImage = (image: HTMLImageElement, source: string, kind: 'normal' | 'wink') => {
     if (!image.complete || image.naturalWidth === 0) return;
@@ -76,16 +76,13 @@ export default function ContactPortrait({ paused, portraitSrc, winkSrc }: Contac
     if (source) decodeImage(event.currentTarget, source, kind);
   };
 
-  return <div ref={rootRef} className="contact-orbit-art" aria-hidden="true"
+  return <div ref={rootRef} className="contact-character-art" aria-hidden="true"
     data-winking={active ? 'true' : 'false'} data-expression-enabled={enabled ? 'true' : 'false'}
     onPointerEnter={event => {
       if (enabled && (event.pointerType === 'mouse' || event.pointerType === 'pen')) setHovered(true);
     }}
     onPointerLeave={() => setHovered(false)} onPointerCancel={() => setHovered(false)}>
-    <div className="contact-orbit-ring contact-orbit-ring-one" />
-    <div className="contact-orbit-ring contact-orbit-ring-two" />
-    <span className="contact-orbit-star">✦</span>
-    <span className="contact-orbit-dot" />
+    <div className="contact-character-backdrop" />
     <div className="contact-portrait">
       <img ref={normalRef} className="contact-portrait-normal" src={portraitSrc} alt="" width="1122" height="1402"
         loading="lazy" decoding="async" draggable={false} onLoad={loaded('normal')}
@@ -94,6 +91,6 @@ export default function ContactPortrait({ paused, portraitSrc, winkSrc }: Contac
       {winkSrc && <img ref={winkRef} className="contact-portrait-wink" src={winkSrc} alt="" width="1122" height="1402"
         loading="lazy" decoding="async" draggable={false} onLoad={loaded('wink')} onError={() => setWinkReady(null)} />}
     </div>
-    <span className="contact-hello">¡Nos leemos!</span>
+    <span className="contact-hello">Contame, te leo.</span>
   </div>;
 }

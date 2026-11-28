@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { profile } from '../data/portfolio';
 import AnimatedContent from './reactbits/AnimatedContent';
-import DecryptedText from './reactbits/DecryptedText';
 import Magnet from './reactbits/Magnet';
 import SplitText from './reactbits/SplitText';
 import ContactPortrait from './ContactPortrait';
@@ -25,6 +24,8 @@ export default function ContactSection({ paused, portraitSrc = `${import.meta.en
   const [prepared, setPrepared] = useState('');
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const [status, setStatus] = useState('');
+  const [ctaActive, setCtaActive] = useState(false);
+  const [ctaFocused, setCtaFocused] = useState(false);
   const ideaRef = useRef<HTMLTextAreaElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const revision = useRef(0);
@@ -83,28 +84,21 @@ export default function ContactSection({ paused, portraitSrc = `${import.meta.en
   return (
     <section id="contacto" className="contact-section orbit-animated" aria-labelledby="contact-title" data-paused={paused}>
       <div className="contact-shell">
-        <AnimatedContent disabled={paused} distance={24} className="contact-heading-row">
-          <p className="contact-eyebrow">
-            <span className="contact-signal" aria-hidden="true" />
-            <DecryptedText text="Siguiente parada: tu proyecto" animateOn="view" sequential speed={25} maxIterations={8} disabled={paused} />
-          </p>
-          <span className="contact-location">Desde {profile.location}, sin fronteras.</span>
-        </AnimatedContent>
-
         <div className="contact-main">
           <div className="contact-copy">
             <h2 id="contact-title" className="contact-title">
-              <SplitText text="¿Ponemos tu idea" tag="span" splitType="words" textAlign="left" effect="rise" delay={75} duration={.8} rootMargin="-30px" disabled={paused} />
-              {' '}<span className="contact-title-accent">
-                <SplitText text="en órbita?" tag="span" splitType="chars" textAlign="left" effect="wave" delay={35} duration={.8} rootMargin="-30px" disabled={paused} />
+              <span className="contact-title-line"><SplitText text="Todo empieza" tag="span" splitType="words" textAlign="left" effect="rise" delay={75} duration={.8} rootMargin="-30px" disabled={paused} /></span>
+              <span className="contact-title-line">
+                <SplitText text="con un" tag="span" splitType="words" textAlign="left" effect="rise" delay={75} duration={.8} rootMargin="-30px" disabled={paused} />
+                {' '}<span className="contact-title-accent"><SplitText text="hola." tag="span" splitType="chars" textAlign="left" effect="wave" delay={35} duration={.8} rootMargin="-30px" disabled={paused} /></span>
               </span>
             </h2>
 
             <AnimatedContent disabled={paused} distance={24} delay={.12}>
-              <p className="contact-intro">Una idea por construir, un producto por mejorar o un equipo al que sumarme. Me gustaría conocer qué tenés en mente.</p>
+              <p className="contact-intro">Una idea que te da vueltas.<br />Un equipo al que sumarme.<br />Una buena conversación.</p>
               <div className="contact-actions">
-                <Magnet disabled={paused} padding={45} magnetStrength={3} maxOffset={8} wrapperClassName="contact-magnet">
-                  <a className="contact-primary" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Hablemos en LinkedIn (abre en una nueva pestaña)">
+                <Magnet disabled={paused} padding={45} magnetStrength={3} maxOffset={8} wrapperClassName="contact-magnet" onActiveChange={setCtaActive}>
+                  <a className="contact-primary" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Hablemos en LinkedIn (abre en una nueva pestaña)" onFocus={() => setCtaFocused(true)} onBlur={() => setCtaFocused(false)}>
                     Hablemos en LinkedIn <ContactArrow />
                   </a>
                 </Magnet>
@@ -117,10 +111,13 @@ export default function ContactSection({ paused, portraitSrc = `${import.meta.en
           </div>
 
           <AnimatedContent disabled={paused} direction="horizontal" distance={30} delay={.16} className="contact-aside">
-            <ContactPortrait paused={paused} portraitSrc={portraitSrc} winkSrc={winkSrc} />
-            <p className="contact-availability">{profile.availability}</p>
-            <p className="contact-language">{profile.languages.join(' · ')}</p>
+            <ContactPortrait paused={paused} portraitSrc={portraitSrc} winkSrc={winkSrc} invited={ctaActive || ctaFocused} />
           </AnimatedContent>
+        </div>
+
+        <div className="contact-meta">
+          <p className="contact-availability"><span className="contact-signal" aria-hidden="true" />{profile.availability}</p>
+          <p className="contact-location">Desde {profile.location}, sin fronteras.<span>{profile.languages.join(' · ')}</span></p>
         </div>
 
         <AnimatedContent disabled={paused} distance={18} className="contact-composer-wrap">
