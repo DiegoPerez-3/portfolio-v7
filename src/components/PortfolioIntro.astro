@@ -1,0 +1,114 @@
+---
+import { monogramContours } from '../assets/monogram';
+import { nameContours } from '../assets/intro-name';
+---
+
+<dialog class="portfolio-intro" aria-label="Presentación de Diego Pérez">
+  <svg class="signature" viewBox="-3 -3 392 140" role="img" aria-label="Monograma JP y firma de Diego Pérez">
+    <g transform="scale(.14) translate(-187 -168)" fill="var(--amber)" stroke-width="7">
+      {monogramContours.map((d, index) => <path d={d} data-delay={index * 90} />)}
+    </g>
+    <g fill="var(--ivory)" stroke-width=".75">
+      {nameContours.map(({ d, delay }) => <path d={d} data-delay={delay} />)}
+    </g>
+  </svg>
+</dialog>
+
+<style>
+  .portfolio-intro {
+    position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    background: var(--coffee); color: var(--ivory);
+  }
+  .portfolio-intro[open] { display: grid; place-items: center; }
+  .portfolio-intro::after {
+    content: ''; position: absolute; inset-inline: 0; bottom: clamp(16px, 4vh, 42px);
+    height: clamp(3px, .4vw, 6px); background: var(--ivory);
+  }
+  .portfolio-intro::backdrop { background: transparent; }
+  :global(html:has(.portfolio-intro[open][data-lifting]) .o-hero :is(.o-hero-name, .o-avatar-entry, .o-hero-copy, .o-hero-side)) {
+    visibility: hidden;
+  }
+  :global(html:has(.portfolio-intro[open])) { overflow: hidden; }
+  :global(html:has(.portfolio-intro[open]) .o-hero .o-float),
+  :global(html:has(.portfolio-intro[open]) .o-hero .o-wobble) { animation-play-state: paused; }
+  .signature { display: block; width: clamp(280px, 58vw, 620px); max-width: 84vw; max-height: 55%; }
+  .signature path { stroke: var(--ivory); stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 500px) { .signature { width: 84vw; } }
+</style>
+
+<script is:inline>
+  (() => {
+    const dialog = document.currentScript.previousElementSibling;
+    if (!dialog?.showModal || location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+    const logo = dialog.querySelector('.signature');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let savedPause = false;
+    try { savedPause = localStorage.getItem('diego-v7-motion') === 'paused'; } catch { /* Optional storage. */ }
+
+    const paths = [...logo.querySelectorAll('path')].map(path => ({
+      path, length: path.getTotalLength(), delay: Number(path.dataset.delay),
+    }));
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    let elapsed = 0, started = null, frame = 0;
+    const ease = value => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, value)))) / 2;
+    const still = () => motion.matches || savedPause;
+    const drawDuration = 1750, fillStart = 2100, fillDuration = 500;
+    const liftStart = 3050, liftDuration = 750;
+
+    function render(time) {
+      if (time >= liftStart) {
+        logo.style.fillOpacity = 1;
+        logo.style.strokeOpacity = 0;
+        dialog.toggleAttribute('data-lifting', true);
+        dialog.style.transform = `translateY(${-100 * ease((time - liftStart) / liftDuration)}%)`;
+        return;
+      }
+      const fill = ease((time - fillStart) / fillDuration);
+      logo.style.fillOpacity = fill;
+      logo.style.strokeOpacity = 1 - fill;
+      for (const { path, length, delay } of paths) {
+        path.style.strokeDashoffset = length * (1 - ease((time - delay) / drawDuration));
+      }
+    }
+    function stopClock() {
+      if (started !== null) elapsed += performance.now() - started;
+      started = null;
+      cancelAnimationFrame(frame);
+    }
+    function finish() {
+      stopClock();
+      listeners.abort();
+      dialog.close();
+    }
+    function tick(now) {
+      const time = elapsed + Math.max(0, now - started);
+      if (time >= (still() ? 450 : liftStart + liftDuration)) return finish();
+      if (!still()) render(time);
+      frame = requestAnimationFrame(tick);
+    }
+    function startClock() {
+      if (document.hidden || started !== null) return;
+      started = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+    function restart() {
+      stopClock();
+      elapsed = 0;
+      dialog.removeAttribute('data-lifting');
+      dialog.style.removeProperty('transform');
+      render(still() ? fillStart + fillDuration : 0);
+      startClock();
+    }
+    for (const { path, length } of paths) path.style.strokeDasharray = length;
+    dialog.addEventListener('cancel', event => event.preventDefault(), options);
+    motion.addEventListener('change', restart, options);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopClock(); else startClock();
+    }, options);
+    window.addEventListener('pagehide', finish, options);
+    dialog.showModal();
+    restart();
+  })();
+</script>

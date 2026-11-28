@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Character from './Character';
+import Monogram from './Monogram';
 import HeroOrbitBand from './HeroOrbitBand';
 import ContactSection from './ContactSection';
 import SplitText from './reactbits/SplitText';
@@ -71,13 +72,25 @@ function Navigation({ paused, setPaused, reduced }: { paused: boolean; setPaused
   }, [open]);
 
   return <header ref={nav} className={`o-header ${open ? 'is-open' : ''}`}>
-    <a href="#inicio" className="o-brand" onClick={() => setOpen(false)} aria-label="dp. Diego Pérez, inicio">dp<span>.</span><span className="o-brand-name">Diego Pérez</span></a>
+    <a href="#inicio" className="o-brand" onClick={() => setOpen(false)} aria-label="Diego Pérez, inicio"><Monogram /><span className="o-brand-name">Diego Pérez</span></a>
     <nav id="main-navigation" className="o-nav" aria-label="Navegación principal" onBlur={event => { if (open && !event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggle.current) setOpen(false); }}>{items.map(item => <a href={`#${item.id}`} key={item.id} aria-current={active === item.id ? 'location' : undefined} onClick={() => setOpen(false)}>{item.label}<span aria-hidden="true">↗</span></a>)}</nav>
     <div className="o-header-actions"><button className="o-motion-button" disabled={reduced} onClick={() => setPaused(!paused)} aria-pressed={paused || reduced} aria-label={reduced ? 'Movimiento reducido activado' : paused ? 'Activar animaciones' : 'Pausar animaciones'} title={reduced ? 'Movimiento reducido' : paused ? 'Activar movimiento' : 'Pausar movimiento'}>{paused || reduced ? <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg> : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12" stroke="currentColor" strokeWidth="1.5" /></svg>}</button><a className="o-header-contact" href="#contacto" onClick={() => setOpen(false)}>Hablemos<Arrow diagonal /></a><button ref={toggle} className="o-menu-button" aria-expanded={open} aria-controls="main-navigation" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen(!open)}><span /><span /></button></div>
   </header>;
 }
 
-function Hero({ paused, portrait }: { paused: boolean; portrait: string }) {
+const introSelector = 'dialog.portfolio-intro';
+const introOpen = () => document.querySelector<HTMLDialogElement>(introSelector)?.open ?? false;
+const introServerSnapshot = () => true;
+function subscribeIntro(notify: () => void) {
+  const dialog = document.querySelector(introSelector);
+  const observer = new MutationObserver(notify);
+  if (dialog) observer.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  return () => observer.disconnect();
+}
+
+function Hero({ paused: motionPaused, portrait }: { paused: boolean; portrait: string }) {
+  const presenting = useSyncExternalStore(subscribeIntro, introOpen, introServerSnapshot);
+  const paused = motionPaused || presenting;
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (paused || !ref.current) return;
@@ -171,7 +184,7 @@ export default function Portfolio({ images }: { images: { portrait: string; curi
       <div className={`o-stack-ribbon ${compact ? 'is-static' : ''}`}><ScrollVelocity texts={['Ideas claras · Productos completos ·']} separator="✳" velocity={24} fontSize="clamp(22px, 3vw, 43px)" gap={30} pauseOnHover disabled={still || compact} /></div>
       <section className="o-intro o-section" aria-label="Mi enfoque"><div className="o-container o-intro-grid"><AnimatedContent disabled={still} distance={20}><p className="o-eyebrow">HOLA, SOY DIEGO.</p><div className="o-intro-signature" aria-hidden="true"><Star /><span>pensar · construir · mejorar</span></div></AnimatedContent><div><ScrollReveal tag="p" className="o-manifesto" baseOpacity={.7} baseOffset={8} disabled={still}>Construyo productos que se ven bien. Y que funcionan todavía mejor.</ScrollReveal><p className="o-intro-body">{profile.bio} Me involucro en cada capa para que la experiencia tenga sentido de principio a fin.</p></div></div></section>
       <Work paused={still} images={images.projects} /><Commercial paused={still} /><Capabilities paused={still} /><About paused={still} portrait={images.curious} /><Workflow paused={still} /><ContactSection paused={still} portraitSrc={images.portrait} winkSrc={images.wink} />
-    </main><footer className="o-footer"><a href="#inicio" className="o-footer-brand" aria-label="dp. Diego Pérez, volver al inicio">dp<span>.</span></a><p>Diseñado y construido por Diego Pérez.<br /><span>Hecho con curiosidad, desde Argentina.</span></p><span className="o-footer-year">© {new Date().getFullYear()}</span><a href="#inicio" className="o-back-top">Volver arriba<Arrow /></a></footer>
+    </main><footer className="o-footer"><a href="#inicio" className="o-footer-brand" aria-label="Diego Pérez, volver al inicio"><Monogram /></a><p>Diseñado y construido por Diego Pérez.<br /><span>Hecho con curiosidad, desde Argentina.</span></p><span className="o-footer-year">© {new Date().getFullYear()}</span><a href="#inicio" className="o-back-top">Volver arriba<Arrow /></a></footer>
   </div>;
 }
 

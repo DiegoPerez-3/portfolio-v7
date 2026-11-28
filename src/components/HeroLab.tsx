@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Character from './Character';
+import Monogram from './Monogram';
 import SplitText from './reactbits/SplitText';
 import Magnet from './reactbits/Magnet';
 import AnimatedContent from './reactbits/AnimatedContent';
@@ -26,7 +27,7 @@ function ContactButton({ children = 'Hablemos', secondary = false, paused = fals
 }
 
 function Header({ paused }: { paused: boolean }) {
-  return <header className="site-header"><a className="wordmark" href="#hero" aria-label="Diego Pérez, inicio">dp<span className="wordmark-dot">.</span><span className="wordmark-name">Diego Pérez</span></a><nav aria-label="Enlaces de Diego"><a href={links.github} target="_blank" rel="noreferrer">Mi trabajo <Arrow diagonal /></a><a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a></nav><ContactButton paused={paused} /></header>;
+  return <header className="site-header"><a className="wordmark" href="#hero" aria-label="Diego Pérez, inicio"><Monogram /><span className="wordmark-name">Diego Pérez</span></a><nav aria-label="Enlaces de Diego"><a href={links.github} target="_blank" rel="noreferrer">Mi trabajo <Arrow diagonal /></a><a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a></nav><ContactButton paused={paused} /></header>;
 }
 
 function Availability() {

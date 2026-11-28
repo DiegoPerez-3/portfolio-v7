@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import Portfolio from '../components/Portfolio';
 import PageScrollbar from '../components/PageScrollbar.astro';
+import PortfolioIntro from '../components/PortfolioIntro.astro';
 import portrait from '../assets/diego-character.png';
 import curious from '../assets/diego-curious.png';
 import wink from '../assets/diego-wink.png';
@@ -34,9 +35,13 @@ const description = 'Diego Pérez, desarrollador full stack en Argentina. Produc
     <meta property="og:type" content="website" />
     <meta name="color-scheme" content="light" />
     <title>Diego Pérez — Full stack, full curiosidad</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jp" />
     <link rel="preload" as="image" href={portraitImage.src} />
   </head>
-  <body><Portfolio images={images} client:load /><PageScrollbar /></body>
+  <body>
+    <PortfolioIntro />
+    <Portfolio images={images} client:load />
+    <PageScrollbar />
+  </body>
 </html>
 
