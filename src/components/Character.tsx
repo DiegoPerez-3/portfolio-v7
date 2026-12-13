@@ -6,6 +6,7 @@ import './Character.css';
 gsap.registerPlugin(useGSAP);
 
 type CharacterProps = {
+  alt?: string;
   className?: string;
   paused?: boolean;
   src?: string;
@@ -24,7 +25,7 @@ const RIGHT_EYE = 'M607 476 C625 456 653 447 683 442 C701 439 716 438 730 439 C7
 const LEFT_BLINK_EYE = 'M367 503 C398 489 433 479 466 480 C482 480 494 483 503 490 C504 515 491 535 471 543 C449 553 423 552 403 545 C384 536 375 522 367 503Z';
 const RIGHT_BLINK_EYE = 'M604 475 C624 454 653 445 683 440 C703 437 720 436 733 437 C734 463 727 484 711 497 C694 508 673 511 649 510 C625 509 612 498 604 475Z';
 
-export default function Character({ className = '', paused = false, src = '/images/diego-character.png' }: CharacterProps) {
+export default function Character({ alt = 'Diego Pérez', className = '', paused = false, src = '/images/diego-character.png' }: CharacterProps) {
   const root = useRef<HTMLDivElement>(null);
   const artwork = useRef<HTMLDivElement>(null);
   const eyes = useRef<SVGSVGElement>(null);
@@ -250,7 +251,7 @@ export default function Character({ className = '', paused = false, src = '/imag
           src={src}
           width={PORTRAIT_WIDTH}
           height={PORTRAIT_HEIGHT}
-          alt="Diego Pérez, ilustrado con cabello oscuro, ojos ámbar y una remera a rayas."
+          alt={alt}
           draggable={false}
           fetchPriority="high"
         />

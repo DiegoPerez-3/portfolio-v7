@@ -1,4 +1,9 @@
-<div class="page-scrollbar" role="scrollbar" aria-label="Desplazamiento de la página"
+---
+import { translate, type Language } from '../data/portfolio';
+interface Props { lang: Language }
+const t = translate(Astro.props.lang);
+---
+<div class="page-scrollbar" role="scrollbar" aria-label={t('Desplazamiento de la página', 'Page scroll')}
   aria-controls="contenido" aria-orientation="vertical" aria-valuemin="0"
   aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
   <span class="page-scrollbar-thumb"></span>

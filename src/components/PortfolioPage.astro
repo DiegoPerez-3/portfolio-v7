@@ -1,0 +1,67 @@
+---
+import { getImage } from 'astro:assets';
+import Portfolio from '../components/Portfolio';
+import PageScrollbar from '../components/PageScrollbar.astro';
+import PortfolioIntro from '../components/PortfolioIntro.astro';
+import portrait from '../assets/diego-character.png';
+import curious from '../assets/diego-curious.png';
+import wink from '../assets/diego-wink.png';
+import pos from '../assets/work/pos-checkout.webp';
+import gastronomy from '../assets/work/gastronomy-program-order.webp';
+import pulso from '../assets/work/pulso-projects.png';
+import { translate, type Language, type Screenshots } from '../data/portfolio';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/dm-sans';
+import '../styles/portfolio.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = translate(lang);
+
+async function screenshot(source: typeof pos) {
+  const image = await getImage({ src: source, format: 'webp', quality: 94 });
+  return { src: image.src, width: source.width, height: source.height };
+}
+
+const [portraitImage, curiousImage, winkImage, checkout, order, projects] = await Promise.all([
+  getImage({ src: portrait, width: 800, format: 'webp', quality: 90 }),
+  getImage({ src: curious, width: 800, format: 'webp', quality: 90 }),
+  getImage({ src: wink, width: 800, format: 'webp', quality: 90 }),
+  screenshot(pos), screenshot(gastronomy), screenshot(pulso),
+]);
+const images = {
+  portrait: portraitImage.src,
+  curious: curiousImage.src,
+  wink: winkImage.src,
+  projects: { 'delta-pos': checkout, 'delta-gastronomia': order, pulso: projects } satisfies Screenshots,
+};
+const title = t('Diego Pérez — Desarrollador full stack', 'Diego Pérez — Full-Stack Developer');
+const description = t(
+  'Desarrollador full stack en Argentina. Aplicaciones web y de escritorio con TypeScript, React y Node.js. Disponible para trabajo remoto con equipos de España y EE. UU.',
+  'Full-stack developer based in Argentina. I build web and desktop apps with TypeScript, React and Node.js. Open to remote roles with teams in the US and Spain.',
+);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf2e5" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <link rel="alternate" hreflang="es" href="/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=dp" />
+    <link rel="preload" as="image" href={portraitImage.src} />
+  </head>
+  <body>
+    <PortfolioIntro />
+    <Portfolio lang={lang} images={images} client:load />
+    <PageScrollbar lang={lang} />
+  </body>
+</html>

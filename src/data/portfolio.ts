@@ -1,425 +1,332 @@
-// Fuente principal: portfolio-v5/src/content/site.ts y src/types/content.ts.
-// Los estados y las cifras describen el alcance documentado allí; no se han inventado resultados.
-// No hay correo, URL de WhatsApp, CV ni enlaces públicos de producto confirmados en la fuente.
-// Las tres imágenes heredadas son visuales conceptuales generados, no capturas del producto.
+export type Language = 'es' | 'en';
+export type Translate = (es: string, en: string) => string;
+export const translate =
+  (language: Language): Translate =>
+  (es, en) =>
+    language === 'en' ? en : es;
 
-export interface Profile {
-  name: string;
-  role: string;
-  location: string;
-  github: string;
-  linkedin: string;
-  availability: string;
-  bio: string;
-  about: string;
-  philosophy: string;
-  languages: string[];
-  contactNote: string;
-  opportunities: string;
-}
+export const links = {
+  github: 'https://github.com/DiegoPerez-3',
+  linkedin: 'https://www.linkedin.com/in/diego-javier-perez-84575a350/',
+  // Add the public URLs here when the credential and repository are available.
+  coderhouse: null,
+  pulso: null,
+} as const satisfies Record<string, string | null>;
+
+export type ProjectId = 'delta-pos' | 'delta-gastronomia' | 'pulso';
+export type Screenshots = Record<ProjectId, { src: string; width: number; height: number }>;
 
 export interface Project {
-  id: 'delta-pos' | 'delta-hub' | 'delta-voz';
+  id: ProjectId;
   name: string;
   kind: string;
+  status: string;
+  line: string;
   summary: string;
   problem: string;
-  solution: string;
   role: string;
-  status: string;
-  statusLabel: string;
-  theme: string;
-  challenge: string;
   decision: string;
-  image: string;
-  imageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
-  visualNote: string;
-  stack: string[];
   features: string[];
-  evidence?: string[];
-  attribution?: string;
-  publicNote?: string;
+  stack: string[];
+  caption: string;
+  alt: string;
   link: string | null;
 }
 
-export interface CommercialProject {
-  title: string;
-  clientType: string;
-  description: string;
-  details: string[];
+export function getProjects(t: Translate): Project[] {
+  return [
+    {
+      id: 'delta-pos',
+      name: 'DeltaNube POS',
+      kind: t('Punto de venta', 'Retail POS'),
+      status: 'Windows + Web',
+      line: t('La caja sigue funcionando sin internet.', 'Checkout keeps working offline.'),
+      summary: t(
+        'El cajero puede cobrar, imprimir el ticket y actualizar el stock aunque se caiga la conexión. Al volver internet, la terminal sincroniza las ventas con el servidor.',
+        'Cashiers can take payments, print receipts and update stock during an outage. Once the connection returns, the register syncs sales with the server.',
+      ),
+      problem: t(
+        'Si una tienda pierde la conexión en mitad de un turno, la fila sigue creciendo. Además, al cerrar la caja hay que poder reconstruir cada movimiento.',
+        'When a store loses connectivity mid-shift, customers keep lining up. Staff still need a record of every transaction when they close the register.',
+      ),
+      role: t(
+        'Diseñé la caja y el panel de administración. Implementé la aplicación de Windows, la API, la sincronización entre sucursales y las pruebas de integración y de extremo a extremo.',
+        'I designed the register and admin dashboard. I built the Windows app, the API, cross-store synchronization, and the integration and end-to-end tests.',
+      ),
+      decision: t(
+        'Separé el registro de la venta de su envío al servidor. La aplicación guarda los datos en SQLite y mantiene una cola persistente de operaciones pendientes de sincronizar.',
+        'I separated recording a sale from sending it to the server. The app stores data in SQLite and keeps a persistent queue of operations waiting to sync.',
+      ),
+      features: [
+        t('Apertura, cobros y cierre de caja', 'Register opening, payments and cash reconciliation'),
+        t('Inventario y compras por sucursal', 'Inventory and purchasing by store'),
+        t(
+          'Facturación electrónica con ARCA e impresión térmica',
+          'Electronic invoicing in Argentina and thermal printing',
+        ),
+      ],
+      stack: [
+        'TypeScript',
+        'React',
+        'Electron',
+        'NestJS',
+        'PostgreSQL',
+        'SQLite',
+        'Prisma',
+        'Redis',
+        'BullMQ',
+        'Docker',
+        'Playwright',
+      ],
+      caption: t('Caja y cobro', 'Checkout'),
+      alt: t(
+        'Caja de DeltaNube POS con buscador de productos, carrito y total a cobrar.',
+        'DeltaNube POS register with product search, cart and payment total.',
+      ),
+      link: 'https://www.deltanubeweb.com/pos/',
+    },
+    {
+      id: 'delta-gastronomia',
+      name: 'Delta Nube Gastronomía',
+      kind: t('Restaurantes', 'Restaurants'),
+      status: t('Aplicación de escritorio', 'Desktop app'),
+      line: t('De la mesa a la cocina y a la caja.', 'From the table to the kitchen and the register.'),
+      summary: t(
+        'El equipo toma pedidos desde el móvil, envía comandas a cocina y cobra en caja. El mismo programa organiza las mesas, los pedidos para llevar y el reparto.',
+        'Staff take orders on their phones, send tickets to the kitchen and collect payment at the register. The same app tracks tables, pickup and delivery.',
+      ),
+      problem: t(
+        'Una pizza puede tener dos mitades con precios y extras distintos. Si el menú cambia, la cuenta de un pedido ya tomado tiene que seguir dando el mismo total.',
+        'A pizza can have two halves with different prices and toppings. A menu update should never change what a customer owes on an existing order.',
+      ),
+      role: t(
+        'Desarrollé el plano editable del salón, la toma de pedidos y los flujos de cobro y devolución. Conecté las comandas con la cola de impresión térmica.',
+        'I built the editable floor plan, ordering interface, payment and refund flows, and connected kitchen tickets to the thermal print queue.',
+      ),
+      decision: t(
+        'Guardé el precio y los extras de cada mitad dentro del pedido. Al cobrar, la aplicación usa esos valores y registra el pago y el cierre en una sola transacción.',
+        'I stored the price and toppings for each half with the order. At checkout the app uses those values and records payment and order closure in a single transaction.',
+      ),
+      features: [
+        t('Plano por sectores y pedidos desde el móvil', 'Floor plan by section and mobile ordering'),
+        t(
+          'Pagos combinados y devoluciones con registro de auditoría',
+          'Split payments and an audit trail for refunds',
+        ),
+        t('Informes por turno, producto y canal de venta', 'Reports by shift, product and sales channel'),
+      ],
+      stack: ['TypeScript', 'React', 'Electron', 'SQLite', 'Playwright', 'Vite'],
+      caption: t('Pedido para llevar', 'Pickup order'),
+      alt: t(
+        'Pedido de prueba en Gastronomía con la carta, el detalle de una pizza y el botón de cobro.',
+        'Sample pickup order with the menu, pizza details and checkout controls.',
+      ),
+      link: 'https://www.deltanubeweb.com/gastronomia/',
+    },
+    {
+      id: 'pulso',
+      name: 'Pulso',
+      kind: t('Proyecto personal', 'Personal project'),
+      status: links.pulso ? t('Código abierto', 'Open source') : t('En desarrollo', 'In development'),
+      line: t('Volver a un proyecto y saber por dónde seguir.', 'Pick up a project right where you left off.'),
+      summary: t(
+        'Creé una aplicación para Windows que reúne tareas, clientes, cobros y vencimientos. Al abrir un proyecto puedo retomar la siguiente tarea pendiente, incluso sin conexión.',
+        'I built a Windows app to track tasks, clients, payments and deadlines. Opening a project takes me back to the next unfinished task, even offline.',
+      ),
+      problem: t(
+        'Para saber qué quedaba por entregar y qué servicio tocaba renovar, tenía que cruzar listas de tareas con varias hojas de cálculo.',
+        'I used to cross-check task lists and spreadsheets to see which deliveries were outstanding and which services were up for renewal.',
+      ),
+      role: t(
+        'Diseñé el editor de listas y la navegación por teclado. Implementé la importación desde Excel, las copias de seguridad y el dictado local con un atajo global de Windows.',
+        'I designed the checklist editor and keyboard navigation. I implemented Excel imports, backups and on-device dictation with a system-wide Windows shortcut.',
+      ),
+      decision: t(
+        'Separé las listas y los servicios de los proyectos para poder reasignarlos sin duplicar tareas ni perder el historial de pagos. Los datos quedan en SQLite en el equipo.',
+        'I modeled checklists and services independently of projects so I could reassign them without duplicating tasks or losing payment history. SQLite keeps the data on the device.',
+      ),
+      features: [
+        t('Listas reordenables con ratón o teclado', 'Checklists you can reorder by mouse or keyboard'),
+        t('Calendario de entregas y renovaciones', 'Delivery and renewal calendar'),
+        t(
+          'Copias locales verificadas antes de reemplazar la anterior',
+          'Local backups verified before replacing the previous copy',
+        ),
+      ],
+      stack: ['React', 'TypeScript', 'Tauri', 'Rust', 'SQLite', 'Vite'],
+      caption: t('Proyectos · Datos de demo', 'Projects · Sample data'),
+      alt: t(
+        'Vista de proyectos de Pulso con progreso por lista y la próxima tarea de un proyecto de ejemplo.',
+        'Pulso projects view with checklist progress and the next task in a sample project.',
+      ),
+      link: links.pulso,
+    },
+  ];
 }
 
-export interface Capability {
-  title: string;
-  statement: string;
-  tools: string[];
+export function getSites(t: Translate) {
+  return [
+    {
+      title: 'PITT Burgers',
+      url: 'https://pittburgers.com/',
+      description: t(
+        'Carta y pedidos a domicilio con precios y disponibilidad desde el panel del restaurante.',
+        'Menu and delivery orders with pricing and availability from the restaurant’s dashboard.',
+      ),
+    },
+    {
+      title: 'La Muruna',
+      url: 'https://lamuruna.com/',
+      description: t(
+        'Carta de pizzas y lomos con un carrito que prepara el pedido para enviarlo por WhatsApp.',
+        'Pizza and sandwich menu with a cart that turns an order into a WhatsApp message.',
+      ),
+    },
+    {
+      title: 'Perfumería Mayorista',
+      url: 'https://perfumeria-mayorista.com/',
+      description: t(
+        'Tienda B2B con catálogo público y precios mayoristas para comercios registrados.',
+        'B2B store with a public catalog and wholesale pricing for registered retailers.',
+      ),
+    },
+    {
+      title: 'Estancia Bonita',
+      url: 'https://estanciabonita.com.ar/',
+      description: t(
+        'Sitio de cabañas en San Rafael con galería, tarifas y consultas de disponibilidad por WhatsApp.',
+        'Cabin rentals in San Rafael with a photo gallery, rates and availability inquiries via WhatsApp.',
+      ),
+    },
+  ];
 }
 
-export interface TimelineItem {
-  organization: string;
-  role: string;
-  date: string;
-  description: string;
-  details: string[];
+export function getCapabilities(t: Translate) {
+  return [
+    {
+      label: 'Frontend',
+      title: t('Interfaces web', 'Web interfaces'),
+      statement: t(
+        'Diseño pantallas que se adaptan al dispositivo, desde una carta en el móvil hasta una caja que se maneja con teclado.',
+        'I design for the device at hand, from a restaurant menu on a phone to a keyboard-driven checkout screen.',
+      ),
+      tools: ['React', 'Next.js', 'TypeScript', 'Astro', 'Vite', 'Tailwind CSS'],
+    },
+    {
+      label: 'Backend',
+      title: t('APIs y permisos', 'APIs and permissions'),
+      statement: t(
+        'Desarrollo APIs REST, separo los datos de cada negocio y proceso en segundo plano las tareas que pueden esperar.',
+        'I build REST APIs, isolate each business’s data and move non-urgent work to background jobs.',
+      ),
+      tools: ['Node.js', 'NestJS', 'Express', 'Zod', 'BullMQ'],
+    },
+    {
+      label: t('Datos', 'Data'),
+      title: t('Modelos de datos', 'Data modeling'),
+      statement: t(
+        'Uso bases relacionales para ventas y cobros, almacenamiento local para trabajar sin conexión y almacenamiento de objetos para archivos privados.',
+        'I use relational databases for sales and payments, local storage for offline work and object storage for private files.',
+      ),
+      tools: ['PostgreSQL', 'Prisma', 'SQLite', 'Redis', 'MinIO', 'S3'],
+    },
+    {
+      label: 'Desktop',
+      title: t('Software de escritorio', 'Desktop software'),
+      statement: t(
+        'Integro aplicaciones de Windows con impresoras térmicas, atajos globales y modelos de reconocimiento de voz que se ejecutan en el equipo.',
+        'I integrate Windows apps with thermal printers, system-wide shortcuts and on-device speech recognition.',
+      ),
+      tools: ['Electron', 'Tauri', 'Rust', 'SQL.js'],
+    },
+    {
+      label: t('Calidad', 'Testing'),
+      title: t('Pruebas automatizadas', 'Automated testing'),
+      statement: t(
+        'Pruebo las reglas de negocio de forma aislada y verifico flujos completos, como registrar una venta y cerrar la caja.',
+        'I test business rules in isolation and check complete workflows, such as recording a sale and closing a register.',
+      ),
+      tools: ['Vitest', 'Playwright', 'Testing Library', 'CI'],
+    },
+    {
+      label: t('Entrega', 'Delivery'),
+      title: t('Despliegue y operación', 'Deployment and operations'),
+      statement: t(
+        'Preparo servicios en contenedores, compruebo su estado y configuro copias de seguridad para poder recuperar datos.',
+        'I deploy containerized services, monitor their health and set up backups for data recovery.',
+      ),
+      tools: ['Docker', 'Docker Compose', 'Caddy', 'VPS'],
+    },
+  ];
 }
 
-export interface AIWorkflow {
-  title: string;
-  description: string;
-  steps: string[];
-  tools: string[];
+export function getExperience(t: Translate) {
+  return [
+    {
+      organization: 'Delta Nube',
+      role: t('Cofundador y desarrollador full stack', 'Co-founder and Full-Stack Developer'),
+      date: t('Marzo de 2026 – actualidad', 'March 2026 – present'),
+      description: t(
+        'Fundé Delta Nube con mi hermano. Diseño e implemento software para comercios y restaurantes, desde el modelo de datos hasta la instalación.',
+        'I co-founded Delta Nube with my brother. I design and build software for retailers and restaurants, from the data model through installation.',
+      ),
+      details: [
+        t('DeltaNube POS con ventas sin conexión', 'Offline checkout in DeltaNube POS'),
+        t('Pedidos y cobros en Delta Nube Gastronomía', 'Orders and payments in Delta Nube Gastronomía'),
+        t('Sitios web para restaurantes, tiendas y alojamientos', 'Restaurant, retail and vacation rental websites'),
+      ],
+    },
+    {
+      organization: 'PixelForge',
+      role: t('Desarrollador web colaborador', 'Web Developer · Collaborator'),
+      date: t('Marzo de 2026 – octubre de 2026', 'March 2026 – October 2026'),
+      description: t(
+        'Colaboré con el equipo en la definición de requisitos, desarrollé el frontend y ajusté cada entrega según los comentarios de los clientes.',
+        'I helped the team define requirements, built frontend features and refined each release based on client feedback.',
+      ),
+      details: [
+        t(
+          'Catálogo de calzado con filtros y pedidos por WhatsApp',
+          'Footwear catalog with filters and WhatsApp orders',
+        ),
+        t(
+          'Invitación digital con confirmaciones y elección de menú',
+          'Digital invitation with RSVPs and meal selection',
+        ),
+      ],
+    },
+  ];
 }
 
-const assetBase = import.meta.env.BASE_URL;
-
-export const profile: Profile = {
-  "name": "Diego Pérez",
-  "role": "Desarrollador full stack y creador de productos digitales",
-  "location": "Argentina",
-  "github": "https://github.com/DiegoPerez-3",
-  "linkedin": "https://www.linkedin.com/in/diego-javier-perez-84575a350/",
-  "availability": "Disponible para roles remotos y proyectos freelance seleccionados",
-  "bio": "Construyo productos para la web y el escritorio. De la primera idea a la arquitectura, la interfaz y la entrega.",
-  "about": "Mi recorrido combina formación mecánica, pensamiento científico, cuatro años a cargo de la operación diaria de un comercio y desarrollo de software. Trabajar directamente con ventas, caja, stock y proveedores aportó el contexto práctico que después dio forma a DeltaNube POS.",
-  "philosophy": "Trabajo sobre producto, arquitectura, datos, backend, frontend, software que se ejecuta en el dispositivo, testing y entrega. El resultado es software que se comporta como un sistema coherente.",
-  "languages": [
-    "Español",
-    "Inglés fluido"
-  ],
-  "contactNote": "LinkedIn es actualmente la vía más directa para contactarme.",
-  "opportunities": "Estoy disponible para oportunidades full-time, part-time, contratos y proyectos freelance seleccionados con equipos remotos."
-};
-
-export const projects: Project[] = [
-  {
-    "id": "delta-pos",
-    "name": "DeltaNube POS",
-    "kind": "Producto SaaS propio",
-    "summary": "Un punto de venta para Windows y web que mantiene al comercio operativo sin conexión y centraliza sucursales, stock y flujos fiscales.",
-    "problem": "La operación de un comercio no puede detenerse con la conexión, pero la gestión necesita una vista confiable de terminales, cajas y sucursales.",
-    "solution": "Una aplicación de escritorio local guarda las ventas y encola operaciones, mientras una plataforma central asíncrona reconcilia datos, permisos, inventario y reportes.",
-    "role": "Diseño y desarrollo de punta a punta: caja, administración, backend, modelo de datos, aplicación de escritorio, sincronización, integración fiscal, despliegue y pruebas automatizadas.",
-    "status": "Desarrollo avanzado. Edición desktop y entorno central preparados, actualmente en validación con un pequeño grupo piloto antes de producción.",
-    "challenge": "Preservar continuidad transaccional local sin perder auditoría ni crear conflictos inseguros cuando vuelve la conexión.",
-    "decision": "Tratar la operación offline como arquitectura de primera clase, con cola local persistente y sincronización asíncrona explícita.",
-    "image": `${assetBase}projects/delta-pos.webp`,
-    "imageAlt": "Mockup generado de DeltaNube POS con caja, impresión térmica y sincronización",
-    "stack": [
-      "TypeScript",
-      "React",
-      "Electron",
-      "NestJS",
-      "PostgreSQL",
-      "Prisma",
-      "Redis",
-      "BullMQ",
-      "SQLite",
-      "Docker",
-      "Playwright"
-    ],
-    "features": [
-      "Aplicación Windows que funciona sin internet",
-      "Cola local persistente",
-      "Multiempresa y multisucursal",
-      "Inventario y compras",
-      "Caja y cobros",
-      "Flujo fiscal ARCA",
-      "Impresión térmica",
-      "Pruebas unitarias, integración y E2E"
-    ],
-    "evidence": [
-      "El alcance implementado incluye pruebas unitarias, de integración y end-to-end.",
-      "Una cola local persistente y sincronización asíncrona explícita sostienen la operación durante una caída de conexión.",
-      "El alcance del producto incluye flujo fiscal ARCA e impresión térmica.",
-      "El modelo de datos cubre múltiples empresas y sucursales, inventario, compras, caja y cobros."
-    ],
-    "statusLabel": "En validación piloto",
-    "theme": "Continuidad",
-    "imageWidth": 1500,
-    "imageHeight": 1000,
-    "visualNote": "Visual conceptual generado; no es una captura auténtica del producto.",
-    "link": null,
-    "publicNote": "DeltaNube POS todavía no tiene repositorio público, demo ni capturas auténticas disponibles. Este caso documenta el alcance implementado, la arquitectura, las decisiones y la cobertura de pruebas sin presentar el visual conceptual como evidencia del producto."
-  },
-  {
-    "id": "delta-hub",
-    "name": "Delta Nube Hub",
-    "kind": "Producto full stack propio",
-    "summary": "Un workspace colaborativo que integra documentación, proyectos, tareas, archivos, comentarios, bases personalizadas y operación en un sistema.",
-    "problem": "La documentación, la ejecución y la coordinación se fragmentan cuando los equipos deben unir herramientas aisladas.",
-    "solution": "Una plataforma aislada por workspace con páginas jerárquicas, vistas de proyecto, archivos privados, permisos, búsqueda, notificaciones y exportaciones asíncronas.",
-    "role": "Arquitectura e implementación integral de autenticación, autorización, modelo de datos, backend, UI, pruebas automatizadas y preparación operativa.",
-    "status": "MVP técnicamente completo en desarrollo avanzado. Funcional en local y con activos de despliegue preparados.",
-    "challenge": "Mantener permisos, aislamiento y manejo de conflictos consistentes entre documentos, proyectos, archivos y bases personalizables.",
-    "decision": "Aplicar autorización por workspace en el servidor y diseñar módulos sobre primitivas operativas compartidas, no funciones desconectadas.",
-    "image": `${assetBase}projects/delta-hub.webp`,
-    "imageAlt": "Mockup generado de Delta Nube Hub con jerarquía, kanban y bases estructuradas",
-    "stack": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS 4",
-      "Prisma 7",
-      "PostgreSQL",
-      "Better Auth",
-      "MinIO",
-      "Tiptap",
-      "Vitest",
-      "Playwright"
-    ],
-    "features": [
-      "Workspaces personales y compartidos",
-      "Autorización server-side",
-      "Páginas jerárquicas enriquecidas",
-      "Kanban y calendario",
-      "Bases personalizadas tipadas",
-      "Archivos privados compatibles con S3",
-      "Búsqueda y notificaciones",
-      "Exportaciones asíncronas y backups"
-    ],
-    "evidence": [
-      "20 archivos de pruebas unitarias",
-      "8 archivos de integración",
-      "7 archivos end-to-end",
-      "CI y documentación técnica y operativa"
-    ],
-    "statusLabel": "MVP funcional en local",
-    "theme": "Coordinación",
-    "imageWidth": 1500,
-    "imageHeight": 1000,
-    "visualNote": "Visual conceptual generado; no es una captura auténtica del producto.",
-    "link": null
-  },
-  {
-    "id": "delta-voz",
-    "name": "DeltaNube VOZ",
-    "kind": "Producto desktop basado en open source",
-    "summary": "Una app desktop multiplataforma para dictado local, activada globalmente y capaz de pegar la transcripción privada en la aplicación activa.",
-    "problem": "La escritura por voz debe ser rápida y útil sin exigir que el audio se envíe a un servicio externo en la nube.",
-    "solution": "Atajos globales, captura local, detección de voz y modelos en el dispositivo convierten el habla en texto dentro de un flujo desktop mantenible.",
-    "role": "Adaptación independiente y evolución de producto: rebranding completo, UI, empaquetado, migración compatible de datos, mantenimiento desktop, configuración y dictado local.",
-    "status": "En desarrollo, versión 0.1.0. Existe configuración de build e instaladores; publicación independiente, actualizaciones remotas y firma de producción siguen pendientes.",
-    "challenge": "Coordinar captura de audio, ejecución de modelos, atajos globales y pegado automático entre sistemas operativos preservando privacidad local.",
-    "decision": "Mantener la transcripción local por defecto y tratar empaquetado, compatibilidad y migración como trabajo central de producto.",
-    "image": `${assetBase}projects/delta-voz.webp`,
-    "imageAlt": "Mockup generado de DeltaNube VOZ con micrófono, onda de audio y flujo de transcripción local",
-    "stack": [
-      "Rust",
-      "Tauri 2",
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Whisper",
-      "ONNX",
-      "SQLite",
-      "CPAL",
-      "Silero VAD"
-    ],
-    "features": [
-      "Dictado offline",
-      "Modelos de voz locales",
-      "Push-to-talk global",
-      "Pegado automático",
-      "Grabaciones opcionales",
-      "Diccionario personal",
-      "22 idiomas",
-      "Windows, macOS y Linux"
-    ],
-    "attribution": "Transparencia: DeltaNube VOZ es una adaptación independiente de un proyecto open source. La base heredada no se presenta como trabajo original; mi contribución abarca cambios de producto, rebranding, compatibilidad, preparación de distribución y evolución continua.",
-    "statusLabel": "En desarrollo · v0.1.0",
-    "theme": "Privacidad",
-    "imageWidth": 1500,
-    "imageHeight": 1000,
-    "visualNote": "Visual conceptual generado; no es una captura auténtica del producto.",
-    "link": null
-  }
-];
-
-export const commercialProjects: CommercialProject[] = [
-  {
-    "title": "Invitación digital para casamiento",
-    "clientType": "Colaboración con PixelForge",
-    "description": "Una experiencia mobile-first que integra movimiento, música, RSVP, selección de menú y datos de invitados.",
-    "details": [
-      "Formularios y RSVP",
-      "Gestión de invitados",
-      "Datos conectados a planilla"
-    ]
-  },
-  {
-    "title": "Catálogo para zapatería",
-    "clientType": "Colaboración con PixelForge",
-    "description": "Un catálogo administrable con filtros y conversión intencional por WhatsApp en lugar de un checkout convencional.",
-    "details": [
-      "Administración de productos",
-      "Filtros",
-      "Flujo comercial por WhatsApp"
-    ]
-  },
-  {
-    "title": "Colección de sitios comerciales",
-    "clientType": "Colaboración con PixelForge",
-    "description": "Sitios responsive para indumentaria, calzado y empresas de servicios de internet y televisión.",
-    "details": [
-      "De requisitos a entrega",
-      "Diseño de UI",
-      "Flujo ágil iterativo"
-    ]
-  },
-  {
-    "title": "Sitio para cabañas",
-    "clientType": "Delta Nube",
-    "description": "Un sitio turístico de cinco páginas preparado para galería, servicios, ubicación y futuros enlaces de reserva.",
-    "details": [
-      "Estructura multipágina",
-      "Sistema visual turístico",
-      "Espacios multimedia reemplazables"
-    ]
-  }
-];
-
-export const capabilities: Capability[] = [
-  {
-    "title": "Interfaces de producto",
-    "statement": "UI de aplicaciones responsive, sistemas de interacción y PWAs construidos alrededor de flujos reales.",
-    "tools": [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS"
-    ]
-  },
-  {
-    "title": "Backend y acceso",
-    "statement": "APIs REST, autenticación, autorización, jobs, límites multi-tenant y sincronización offline.",
-    "tools": [
-      "Node.js",
-      "NestJS",
-      "Express",
-      "Zod",
-      "BullMQ"
-    ]
-  },
-  {
-    "title": "Sistemas de datos",
-    "statement": "Modelos relacionales, almacenamiento local, caché y objetos privados elegidos según el modelo operativo.",
-    "tools": [
-      "PostgreSQL",
-      "Prisma",
-      "SQLite",
-      "Redis",
-      "MinIO",
-      "S3"
-    ]
-  },
-  {
-    "title": "Desktop y operación sin conexión",
-    "statement": "Apps Windows y multiplataforma donde el software se ejecuta en el dispositivo, se conecta con hardware y sigue siendo útil ante una conexión inestable.",
-    "tools": [
-      "Electron",
-      "Tauri",
-      "Rust (aplicado)",
-      "SQL.js",
-      "PWA"
-    ]
-  },
-  {
-    "title": "Sistemas de calidad",
-    "statement": "Cobertura unitaria, de integración y end-to-end respaldada por flujos prácticos de regresión y QA.",
-    "tools": [
-      "Vitest",
-      "Playwright",
-      "Testing Library",
-      "CI"
-    ]
-  },
-  {
-    "title": "Entrega y operación",
-    "statement": "Servicios en contenedores, reverse proxy, health checks, backups y preparación mantenible para VPS.",
-    "tools": [
-      "Docker",
-      "Docker Compose",
-      "Caddy",
-      "VPS",
-      "Hostinger"
-    ]
-  }
-];
-
-export const experience: TimelineItem[] = [
-  {
-    "organization": "PixelForge",
-    "role": "Desarrollador web · Colaboración profesional",
-    "date": "Desde marzo de 2026",
-    "description": "Colaboración profesional continua entregando sitios para clientes desde requisitos hasta implementación.",
-    "details": [
-      "Entrega autónoma de UI y frontend",
-      "Selección de tecnologías",
-      "Trello, dailies y trabajo ágil iterativo"
-    ]
-  },
-  {
-    "organization": "Delta Nube",
-    "role": "Cofundador · Desarrollador full stack",
-    "date": "Desde marzo de 2026",
-    "description": "Una marca creada junto con mi hermano, con decisiones de producto compartidas y una participación personal fuerte en la entrega de software.",
-    "details": [
-      "Productos propios y soluciones para clientes",
-      "Arquitectura, diseño y desarrollo",
-      "Hosting, despliegue y mantenimiento"
-    ]
-  }
-];
-
-export const education: TimelineItem[] = [
-  {
-    "organization": "Coderhouse",
-    "role": "Diplomatura Full Stack",
-    "date": "Septiembre de 2025 a la actualidad",
-    "description": "Formación estructurada con foco en frontend, backend, práctica ágil y calidad de software.",
-    "details": [
-      "JavaScript, React.js y Python",
-      "HTML, CSS y Backend I",
-      "Scrum, metodologías ágiles y QA testing"
-    ]
-  },
-  {
-    "organization": "Educación secundaria técnica",
-    "role": "Técnico mecánico",
-    "date": "Título completado",
-    "description": "Base técnica en sistemas, mecánica, medición y resolución práctica de problemas.",
-    "details": []
-  },
-  {
-    "organization": "Universidad Nacional de Cuyo",
-    "role": "Estudios de Licenciatura en Geología",
-    "date": "Dos años cursados, carrera no completada",
-    "description": "Estudios universitarios que fortalecieron la observación analítica y el razonamiento científico.",
-    "details": []
-  }
-];
-
-export const aiWorkflow: AIWorkflow = {
-  "title": "La IA acelera. El criterio es mío.",
-  "description": "Uso agentes de IA, flujos reutilizables, contexto del proyecto y validaciones repetidas para acelerar trabajo complejo. La arquitectura, el criterio de producto, la revisión, las pruebas y la calidad final siguen bajo mi responsabilidad.",
-  "steps": [
-    "Definir el problema",
-    "Preparar el contexto",
-    "Construir con apoyo de IA",
-    "Probar en iteraciones",
-    "Revisar y responder"
-  ],
-  "tools": [
-    "OpenAI Codex",
-    "Antigravity",
-    "Agentes de código",
-    "Subagentes",
-    "Flujos reutilizables para agentes",
-    "Contexto del proyecto",
-    "Validación iterativa"
-  ]
-};
+export function getEducation(t: Translate) {
+  return [
+    {
+      organization: 'Coderhouse',
+      role: t('Diplomatura Full Stack', 'Full-Stack Development Program'),
+      date: t('Finalizada en 2026', 'Completed in 2026'),
+      description: t(
+        'Formación en desarrollo web con JavaScript, React, Python y backend, pruebas de software y trabajo con Scrum.',
+        'Coursework in JavaScript, React, Python, backend development, software testing and Scrum.',
+      ),
+      credential: true,
+    },
+    {
+      organization: t('Educación secundaria técnica', 'Technical secondary school'),
+      role: t('Técnico mecánico', 'Mechanical Technician'),
+      date: t('Título obtenido', 'Completed'),
+      description: t(
+        'Formación práctica en mecánica, medición y resolución de problemas técnicos.',
+        'Hands-on training in mechanics, measurement and technical troubleshooting.',
+      ),
+    },
+    {
+      organization: 'Universidad Nacional de Cuyo',
+      role: t('Estudios de Geología', 'Geology coursework'),
+      date: t('Dos años cursados', 'Two years of study'),
+      description: t(
+        'Cursé dos años de la licenciatura, con énfasis en observación y análisis científico.',
+        'I studied geology for two years, with an emphasis on observation and scientific analysis.',
+      ),
+    },
+  ];
+}

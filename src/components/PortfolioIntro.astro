@@ -1,16 +1,10 @@
 ---
-import { monogramContours } from '../assets/monogram';
-import { nameContours } from '../assets/intro-name';
+import { monogramContours, monogramViewBox } from '../assets/monogram';
 ---
 
-<dialog class="portfolio-intro" aria-label="Presentación de Diego Pérez">
-  <svg class="signature" viewBox="-3 -3 392 140" role="img" aria-label="Monograma JP y firma de Diego Pérez">
-    <g transform="scale(.14) translate(-187 -168)" fill="var(--amber)" stroke-width="7">
-      {monogramContours.map((d, index) => <path d={d} data-delay={index * 90} />)}
-    </g>
-    <g fill="var(--ivory)" stroke-width=".75">
-      {nameContours.map(({ d, delay }) => <path d={d} data-delay={delay} />)}
-    </g>
+<dialog class="portfolio-intro" aria-label="DP.">
+  <svg class="signature" viewBox={monogramViewBox} aria-hidden="true" fill-rule="evenodd">
+    {monogramContours.map((d, index) => <path d={d} data-delay={index * 170} />)}
   </svg>
 </dialog>
 
@@ -32,9 +26,9 @@ import { nameContours } from '../assets/intro-name';
   :global(html:has(.portfolio-intro[open])) { overflow: hidden; }
   :global(html:has(.portfolio-intro[open]) .o-hero .o-float),
   :global(html:has(.portfolio-intro[open]) .o-hero .o-wobble) { animation-play-state: paused; }
-  .signature { display: block; width: clamp(280px, 58vw, 620px); max-width: 84vw; max-height: 55%; }
-  .signature path { stroke: var(--ivory); stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-width: 500px) { .signature { width: 84vw; } }
+  .signature { display: block; width: clamp(168px, 32vw, 350px); max-width: 62vw; max-height: 55%; }
+  .signature path { fill: currentColor; stroke: var(--ivory); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .signature path:last-child { color: var(--amber); }
 </style>
 
 <script is:inline>
@@ -102,7 +96,8 @@ import { nameContours } from '../assets/intro-name';
       startClock();
     }
     for (const { path, length } of paths) path.style.strokeDasharray = length;
-    dialog.addEventListener('cancel', event => event.preventDefault(), options);
+    dialog.addEventListener('cancel', finish, options);
+    dialog.addEventListener('click', finish, options);
     motion.addEventListener('change', restart, options);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopClock(); else startClock();

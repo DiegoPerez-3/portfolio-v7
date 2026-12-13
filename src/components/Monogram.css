@@ -1,0 +1,13 @@
+.dp-mark {
+  display: inline-block;
+  font-family: var(--font-display, 'Bricolage Grotesque Variable', sans-serif);
+  font-weight: 700;
+  font-kerning: normal;
+  letter-spacing: -.065em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dp-mark > span {
+  color: var(--amber, var(--accent));
+}

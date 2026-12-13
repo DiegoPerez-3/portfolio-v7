@@ -1,15 +1,20 @@
-# Órbita — portfolio direction
+# Diego Pérez · Portfolio V7
 
-Visual thesis: an illustrated, warm creative universe built around Diego's exact character, oversized Bricolage type and lilac, mint, butter and deep plum; organic orbital lines connect a coherent portfolio rather than a collection of unrelated effects.
+## Dirección para la búsqueda laboral
 
-Content plan: chosen Órbita hero → product philosophy → three selected products with expandable real case details → commercial collaborations → capabilities by product layer → personal journey and education → AI workflow → actionable LinkedIn contact and optional message composer.
+Conservar el retrato ilustrado, los tonos marfil, café y ámbar y la tipografía de Órbita. La voz es cercana, curiosa y práctica. Las capturas de aplicaciones aportan el detalle técnico.
 
-Interaction thesis: the portrait follows the desktop cursor; React Bits gives headlines, section entrances, project light sweeps and the stack ribbon a shared motion language; subtle desktop scroll parallax adds depth. Mobile receives short one-time entrances, static decorative ribbons and no mouse-follow or scroll pinning. A persistent pause control and live reduced-motion preference govern everything.
+La portada presenta el rol full stack y la disponibilidad remota desde Argentina. Siguen tres productos, enlaces a sitios de clientes, herramientas, experiencia, formación y contacto por LinkedIn. Español en `/` e inglés en `/en/` comparten estructura, imágenes, destinos y estados.
 
-Facts: v5 content is authoritative. No invented product demos, contact email, CV, client links or metrics. Product art is explicitly conceptual. Contact links resolve to the verified GitHub and LinkedIn profiles. The character PNG is reused unchanged.
+El retrato conserva la mirada y el parpadeo. Las capturas se pueden ampliar, los detalles técnicos se despliegan por separado y el contacto mantiene el guiño. Respetar la pausa y la preferencia de movimiento reducido en todo el recorrido.
 
-Layout decisions: keep the hero full bleed; use large editorial project rows with one illustration and one clear action; make capabilities, project details and professional history accessible without dense grids. Avoid scroll hijacking, loaders and heavy 3D.
+## Criterio editorial
 
-Review inventory: desktop 1440×900, tablet 768px, mobile 390×844 and 320px; all sections and expanded states; header anchors/mobile menu, project details, capability selection, education, composer validation/copy, pause/reduced motion, portrait tracking; accessible headings/focus/contrast and no clipping, page errors or broken assets. Build and sampled mobile runtime performance complete the review.
+- Priorizar el problema, la contribución personal y una decisión técnica por proyecto. Reservar el detalle para quien abre el caso.
+- Usar las capturas de producto de Delta Nube y la vista de proyectos de la demo de Pulso con datos ficticios. Los dominios temporales quedan fuera.
+- Destacar POS, Gastronomía y los sitios publicados de Delta Nube. Presentar la colaboración con PixelForge como una etapa de marzo a octubre de 2026.
+- La diplomatura está finalizada. La credencial y el repositorio de Pulso se enlazarán cuando estén disponibles. Evitar métricas, fechas precisas de emisión o enlaces sin verificar.
 
-Contact direction (November 2026): Diego prefers to gradually move away from the literal orbital theme. The selected contact concept is “Un hola de cerca”: coffee background, ivory “Todo empieza con un hola.” heading with amber emphasis, a large unframed character in front of a wider amber arch, and a “Contame, te leo.” speech bubble. Remove orbital language and rings from this section. Keep the magnetic LinkedIn action, optional local message composer, motion controls and responsive layouts. The character can wink on portrait hover or when approaching/focusing the LinkedIn action. Other sections retain their existing direction until requested.
+## Revisión
+
+Probar ambos idiomas a 1440, 768, 390 y 320 px. Verificar navegación, capturas, casos, pestañas, educación y preparación local de mensajes. Revisar foco, ajuste del texto y contraste, además de la compilación de producción.

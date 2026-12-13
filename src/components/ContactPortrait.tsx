@@ -10,10 +10,10 @@ const subscribeHover = (notify: () => void) => {
 const readHover = () => window.matchMedia(hoverQuery).matches;
 const serverHover = () => false;
 
-type ContactPortraitProps = { paused: boolean; portraitSrc: string; winkSrc?: string; invited?: boolean };
+type ContactPortraitProps = { greeting: string; paused: boolean; portraitSrc: string; winkSrc?: string; invited?: boolean };
 
 /** Decorative, event-driven expression change. There is no timer or RAF loop. */
-export default function ContactPortrait({ paused, portraitSrc, winkSrc, invited = false }: ContactPortraitProps) {
+export default function ContactPortrait({ greeting, paused, portraitSrc, winkSrc, invited = false }: ContactPortraitProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const normalRef = useRef<HTMLImageElement>(null);
   const winkRef = useRef<HTMLImageElement>(null);
@@ -91,6 +91,6 @@ export default function ContactPortrait({ paused, portraitSrc, winkSrc, invited 
       {winkSrc && <img ref={winkRef} className="contact-portrait-wink" src={winkSrc} alt="" width="1122" height="1402"
         loading="lazy" decoding="async" draggable={false} onLoad={loaded('wink')} onError={() => setWinkReady(null)} />}
     </div>
-    <span className="contact-hello">Contame, te leo.</span>
+    <span className="contact-hello">{greeting}</span>
   </div>;
 }
