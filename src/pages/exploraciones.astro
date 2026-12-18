@@ -13,8 +13,8 @@ import '../styles/global.css';
     <meta name="theme-color" content="#f8f3e9" />
     <meta name="description" content="Diego Pérez. Desarrollo full stack, productos digitales e ideas con carácter. Tres formas de entrar a mi universo." />
     <title>Diego Pérez — Tres formas de empezar</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=dp" />
-    <link rel="preload" as="image" href="/images/diego-character.png" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg?v=dp`} />
+    <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/diego-character.png`} />
   </head>
   <body><HeroLab client:load /></body>
 </html>

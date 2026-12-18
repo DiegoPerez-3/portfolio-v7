@@ -9,12 +9,16 @@ Bilingual Astro + React portfolio for remote full-stack roles. Spanish is at `/`
 
 ## Content updates
 
-Use `src/data/portfolio.ts` for project information, skills, experience and education. The two pending URLs are shared by both languages.
+Use `src/data/portfolio.ts` for project information, skills, experience and education. The credential and repository links are shared by both languages.
 
-- Replace `links.coderhouse` with the public certificate URL after issuance. The certificate link replaces the pending message.
+- The Education section links to the Coderhouse credential on POK. Astro builds a WebP preview from `Coderhouse.png` and serves `Coderhouse.pdf` unchanged. Keep both originals at the project root.
 - Replace `links.pulso` with the public GitHub URL once the code is released under an open-source license. This updates the project status and link.
 
 The two routes reuse `src/components/PortfolioPage.astro`. Keep screenshots keyed by project ID and use demonstration data. Deep links include `/#delta-pos`, `/#delta-gastronomia`, `/#pulso`, `/#sitios`, `/#experiencia` and `/#formacion`. Prefix the hash with `/en/` for English.
+
+## GitHub Pages
+
+Select GitHub Actions in Settings → Pages → Build and deployment. The Pages workflow builds on pushes to main with `PAGES_BASE=/portfolio-v7/` and publishes the static output. Use the same variable for both build and preview to test the project path locally. Default local development still uses `/`.
 
 ## Run
 

@@ -8,8 +8,8 @@ export const translate =
 export const links = {
   github: 'https://github.com/DiegoPerez-3',
   linkedin: 'https://www.linkedin.com/in/diego-javier-perez-84575a350/',
-  // Add the public URLs here when the credential and repository are available.
-  coderhouse: null,
+  coderhouse: 'https://view.pok.tech/c/44b7771a-0b0d-4949-941c-974a7873a55f',
+  // Add the public repository URL when Pulso is released.
   pulso: null,
 } as const satisfies Record<string, string | null>;
 
@@ -302,13 +302,14 @@ export function getEducation(t: Translate) {
   return [
     {
       organization: 'Coderhouse',
-      role: t('Diplomatura Full Stack', 'Full-Stack Development Program'),
-      date: t('Finalizada en 2026', 'Completed in 2026'),
+      role: t('Diplomatura en Full Stack Web Developer', 'Full-Stack Web Development Program'),
+      date: t('18 de diciembre de 2026', 'December 18, 2026'),
+      duration: t('750 horas', '750 hours'),
       description: t(
-        'Formación en desarrollo web con JavaScript, React, Python y backend, pruebas de software y trabajo con Scrum.',
-        'Coursework in JavaScript, React, Python, backend development, software testing and Scrum.',
+        'Desarrollo web con JavaScript y React, Python y tres módulos de backend, incluido diseño y arquitectura. También cursé pruebas de software, metodologías ágiles, ciberseguridad e inteligencia artificial.',
+        'Coursework included JavaScript, React, Python and three backend modules covering development, design and architecture. I also studied software testing, agile methods, cybersecurity and AI.',
       ),
-      credential: true,
+      credential: links.coderhouse,
     },
     {
       organization: t('Educación secundaria técnica', 'Technical secondary school'),

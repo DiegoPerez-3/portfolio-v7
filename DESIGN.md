@@ -13,7 +13,7 @@ El retrato conserva la mirada y el parpadeo. Las capturas se pueden ampliar, los
 - Priorizar el problema, la contribución personal y una decisión técnica por proyecto. Reservar el detalle para quien abre el caso.
 - Usar las capturas de producto de Delta Nube y la vista de proyectos de la demo de Pulso con datos ficticios. Los dominios temporales quedan fuera.
 - Destacar POS, Gastronomía y los sitios publicados de Delta Nube. Presentar la colaboración con PixelForge como una etapa de marzo a octubre de 2026.
-- La diplomatura está finalizada. La credencial y el repositorio de Pulso se enlazarán cuando estén disponibles. Evitar métricas, fechas precisas de emisión o enlaces sin verificar.
+- Mostrar la diplomatura de Coderhouse en Formación con su duración, fecha, credencial de POK y PDF. Enlazar el repositorio de Pulso cuando se publique.
 
 ## Revisión
 

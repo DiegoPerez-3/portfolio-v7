@@ -29,6 +29,7 @@ import {
 } from '../data/portfolio';
 
 type SectionProps = { paused: boolean; t: Translate };
+type Certificate = { src: string; pdf: string; width: number; height: number };
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -197,7 +198,7 @@ function Navigation({
       <div className="o-header-actions">
         <a
           className="o-language"
-          href={`${lang === 'es' ? '/en/' : '/'}#${anchor}`}
+          href={`${import.meta.env.BASE_URL}${lang === 'es' ? 'en/' : ''}#${anchor}`}
           lang={otherLanguage}
           hrefLang={otherLanguage}
           aria-label={t('English', 'Español')}
@@ -724,7 +725,7 @@ function Capabilities({ paused, t }: SectionProps) {
   );
 }
 
-function About({ paused, portrait, t }: SectionProps & { portrait: string }) {
+function About({ paused, portrait, certificate, t }: SectionProps & { portrait: string; certificate: Certificate }) {
   return (
     <section id="sobre-mi" className="o-about o-section" aria-labelledby="about-title">
       <div className="o-container">
@@ -802,7 +803,33 @@ function About({ paused, portrait, t }: SectionProps & { portrait: string }) {
         <div className="o-education" id="formacion">
           <h3>{t('Formación', 'Education')}</h3>
           <div>
-            {getEducation(t).map((item) => (
+            {getEducation(t).map((item) => item.credential ? (
+              <article key={item.organization} className="o-certificate">
+                <a href={certificate.pdf} target="_blank" rel="noopener noreferrer" className="o-certificate-preview">
+                  <img
+                    src={certificate.src}
+                    width={certificate.width}
+                    height={certificate.height}
+                    alt={t('Abrir certificado de Coderhouse en PDF', 'Open Coderhouse certificate as PDF')}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <div>
+                  <p className="o-certificate-meta">{item.organization} · {item.duration} · {item.date}</p>
+                  <h4>{item.role}</h4>
+                  <p>{item.description}</p>
+                  <div className="o-certificate-links">
+                    <a className="o-link" href={item.credential} target="_blank" rel="noopener noreferrer">
+                      {t('Ver credencial en POK', 'View credential on POK')} <Arrow diagonal />
+                    </a>
+                    <a className="o-link" href={certificate.pdf} download="Diego-Perez-Coderhouse.pdf">
+                      {t('Descargar PDF', 'Download PDF')} <Arrow down />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ) : (
               <details className="o-education-item" key={item.organization}>
                 <summary>
                   <span>
@@ -815,17 +842,6 @@ function About({ paused, portrait, t }: SectionProps & { portrait: string }) {
                 </summary>
                 <div>
                   <p>{item.description}</p>
-                  {item.credential &&
-                    (links.coderhouse ? (
-                      <a className="o-link" href={links.coderhouse} target="_blank" rel="noopener noreferrer">
-                        {t('Ver certificado', 'View certificate')}
-                        <Arrow diagonal />
-                      </a>
-                    ) : (
-                      <p className="o-education-date">
-                        {t('Certificado pendiente de emisión.', 'Certificate pending issuance.')}
-                      </p>
-                    ))}
                 </div>
               </details>
             ))}
@@ -840,7 +856,7 @@ export default function Portfolio({
   images,
   lang,
 }: {
-  images: { portrait: string; curious: string; wink: string; projects: Screenshots };
+  images: { portrait: string; curious: string; wink: string; projects: Screenshots; certificate: Certificate };
   lang: Language;
 }) {
   const t = translate(lang);
@@ -917,7 +933,7 @@ export default function Portfolio({
         <Work paused={still} images={images.projects} t={t} />
         <Commercial paused={still} t={t} />
         <Capabilities paused={still} t={t} />
-        <About paused={still} portrait={images.curious} t={t} />
+        <About paused={still} portrait={images.curious} certificate={images.certificate} t={t} />
         <ContactSection paused={still} portraitSrc={images.portrait} winkSrc={images.wink} t={t} />
       </main>
       <footer className="o-footer">
