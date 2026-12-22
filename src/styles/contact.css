@@ -82,6 +82,7 @@
 .contact-copy-button, .contact-manual-copy { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--contact-ring); border-radius: 100px; padding: 10px 17px; color: var(--ivory); background: transparent; font: 600 12px/1.4 var(--contact-body); cursor: pointer; }
 .contact-copy-button:hover, .contact-manual-copy:hover { background: color-mix(in srgb, var(--ivory) 9%, transparent); }
 .contact-copy-button:disabled { opacity: .7; cursor: progress; }
+.contact-copy-button { gap: 6px; }
 .contact-open-linkedin { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; font-size: 12px; font-weight: 500; }
 .contact-open-linkedin .contact-arrow { width: 14px; height: 14px; }
 .contact-status { min-height: 20px; margin: 14px 0 0; font-size: 12px; line-height: 1.7; color: var(--amber); }
@@ -96,6 +97,10 @@
   .contact-intro { font-size: 14px; }
   .contact-actions { gap: 8px 20px; }
   .contact-hello { top: 3%; left: -5%; padding: 12px 17px; }
+}
+
+@media (pointer: coarse) {
+  .contact-field input, .contact-field textarea, .contact-prepared textarea { font-size: 16px; }
 }
 
 @media (max-width: 700px) {

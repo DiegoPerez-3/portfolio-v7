@@ -340,8 +340,13 @@ export default function ContactSection({
                         {copyState === 'copying'
                           ? t('Copiando…', 'Copying…')
                           : copyState === 'copied'
-                            ? t('Copiado ✓', 'Copied ✓')
+                            ? t('Copiado', 'Copied')
                             : t('Copiar mensaje', 'Copy message')}
+                        {copyState === 'copied' && (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="m4 12 5 5L20 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        )}
                       </button>
                       {copyState === 'error' && (
                         <button className="contact-manual-copy" type="button" onClick={selectMessage}>

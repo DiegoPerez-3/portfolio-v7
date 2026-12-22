@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { Arrow, GazeIcon, MotionIcon, Star } from './PortfolioIcons';
 import Character from './Character';
 import Monogram from './Monogram';
 import HeroOrbitBand from './HeroOrbitBand';
@@ -41,31 +42,6 @@ const subscribeCompact = (notify: () => void) => {
 };
 const compactSnapshot = () => window.matchMedia(compactQuery).matches;
 const compactServerSnapshot = () => true;
-
-export function Arrow({ diagonal = false, down = false }: { diagonal?: boolean; down?: boolean }) {
-  return (
-    <svg className="o-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d={down ? 'M12 4v16m-6-6 6 6 6-6' : diagonal ? 'M6 18 18 6M6 6h12v12' : 'M4 12h16m-6-6 6 6-6 6'}
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function Star({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`o-star ${className}`} viewBox="0 0 100 100" aria-hidden="true">
-      <path
-        d="m50 0 10 31 25-16-16 25 31 10-31 10 16 25-25-16-10 31-10-31-25 16 16-25L0 50l31-10L15 15l25 16Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
 
 function AliveText({ text, paused }: { text: string; paused: boolean }) {
   return (
@@ -179,7 +155,9 @@ function Navigation({
         className="o-nav"
         aria-label={t('Navegación principal', 'Main navigation')}
         onBlur={(event) => {
-          if (open && !event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggle.current)
+          // A tap in WebKit can blur the focused link before the click reaches its target.
+          const next = event.relatedTarget;
+          if (open && next && !event.currentTarget.contains(next) && next !== toggle.current)
             setOpen(false);
         }}
       >
@@ -191,7 +169,7 @@ function Navigation({
             onClick={() => setOpen(false)}
           >
             {item.label}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true"><Arrow diagonal /></span>
           </a>
         ))}
       </nav>
@@ -213,15 +191,7 @@ function Navigation({
           aria-label={motionText}
           title={motionText}
         >
-          {paused || reduced ? (
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="m7 4 9 6-9 6Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M7 4v12M13 4v12" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          )}
+          <MotionIcon paused={paused || reduced} />
         </button>
         <a className="o-header-contact" href="#contacto" onClick={() => setOpen(false)}>
           {t('Hablemos', 'Let’s talk')}
@@ -327,9 +297,9 @@ function Hero({ paused: motionPaused, portrait, t }: SectionProps & { portrait: 
             />
           </AnimatedContent>
           <span className="o-hello-bubble o-float" aria-hidden="true">
-            {t('hola, mundo', 'hello, world')} <span>✹</span>
+            {t('hola, mundo', 'hello, world')} <Star />
           </span>
-          <Star className="o-hero-star o-wobble" />
+          <Star className="o-star o-hero-star o-wobble" />
           <span className="o-orbit-dot" aria-hidden="true" />
           <HeroOrbitBand paused={paused} />
         </div>
@@ -363,14 +333,15 @@ function Hero({ paused: motionPaused, portrait, t }: SectionProps & { portrait: 
       </div>
       <div className="o-hero-bottom">
         <span>
-          ARGENTINA <span aria-hidden="true">↗</span> UTC−3
+          ARGENTINA <Arrow diagonal /> UTC−3
         </span>
         <a href="#sitios" className="o-discover">
           {t('Sitios publicados', 'Live websites')}
           <Arrow down />
         </a>
         <span className="o-gaze-hint">
-          ◉ <span>{t('Mové el cursor. Te sigo.', 'Move the cursor. I’ll follow.')}</span>
+          <GazeIcon />
+          <span>{t('Mové el cursor. Te sigo.', 'Move the cursor. I’ll follow.')}</span>
         </span>
         <span className="o-touch-hint">{t('ESPAÑA Y EE. UU.', 'US AND SPAIN')}</span>
       </div>
@@ -467,20 +438,22 @@ function ProjectCard({
       <dialog
         ref={viewer}
         className="o-viewer"
+        autoFocus
         aria-label={project.name}
         onClick={(event) => {
           if (event.target === event.currentTarget) viewer.current?.close();
         }}
       >
-        <div className="o-viewer-bar">
-          <strong>{project.name}</strong>
-          <a href={image.src} target="_blank" rel="noopener noreferrer">
-            {t('Tamaño original', 'Full size')} <Arrow diagonal />
-          </a>
-          <button aria-label={t('Cerrar captura', 'Close screenshot')} onClick={() => viewer.current?.close()}>
-            ×
-          </button>
-        </div>
+        <button
+          type="button"
+          className="o-viewer-close"
+          aria-label={t('Cerrar captura', 'Close screenshot')}
+          onClick={() => viewer.current?.close()}
+        >
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M19 5 5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </button>
         <img src={image.src} width={image.width} height={image.height} alt={project.alt} loading="lazy" />
       </dialog>
       <details className="o-case">
@@ -510,7 +483,7 @@ function ProjectCard({
             <h4>{t('Funciones', 'Features')}</h4>
             <ul>
               {project.features.map((feature) => (
-                <li key={feature}>{feature}</li>
+                  <li key={feature}><Arrow diagonal />{feature}</li>
               ))}
             </ul>
           </div>
@@ -612,7 +585,14 @@ function Commercial({ paused, t }: SectionProps) {
   );
 }
 
-const capabilitySymbols = ['{ }', '↔', '⌘', '▱', '✓', '↗'];
+const capabilityIcons = [
+  'M9 3H8a3 3 0 0 0-3 3v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1M15 3h1a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a3 3 0 0 1-3 3h-1',
+  'M3 8h18l-5-5M21 16H3l5 5',
+  'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+  'M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM12 17v4m-5 0h10',
+  'M3 13l6 6L21 5',
+  'M5 19 19 5M5 5h14v14',
+];
 function Capabilities({ paused, t }: SectionProps) {
   const capabilities = getCapabilities(t);
   const [active, setActive] = useState(0);
@@ -688,7 +668,15 @@ function Capabilities({ paused, t }: SectionProps) {
             <div className="o-cap-ring o-cap-ring-b" />
             <Magnet disabled={paused} maxOffset={12} magnetStrength={4} padding={55} tilt={4} scale={1.04}>
               <span className="o-cap-symbol" key={active}>
-                {capabilitySymbols[active]}
+                <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true">
+                  <path
+                    d={capabilityIcons[active]}
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </span>
             </Magnet>
             <span className="o-cap-dot" />
@@ -745,7 +733,7 @@ function About({ paused, portrait, certificate, t }: SectionProps & { portrait: 
               <br />
               <strong>{t('curioso.', 'curious.')}</strong>
             </span>
-            <Star className="o-about-star o-wobble" />
+            <Star className="o-star o-about-star o-wobble" />
             <span className="o-about-location">ARGENTINA · UTC−3</span>
           </TiltedCard>
           <div className="o-about-copy">
@@ -771,9 +759,9 @@ function About({ paused, portrait, certificate, t }: SectionProps & { portrait: 
               )}
             </p>
             <div className="o-about-facts">
-              <span>Argentina · UTC−3</span>
-              <span>{t('Español', 'Spanish')}</span>
-              <span>{t('Inglés fluido', 'Fluent English')}</span>
+              <span><Star />Argentina · UTC−3</span>
+              <span><Star />{t('Español', 'Spanish')}</span>
+              <span><Star />{t('Inglés fluido', 'Fluent English')}</span>
             </div>
           </div>
         </div>
@@ -792,7 +780,7 @@ function About({ paused, portrait, certificate, t }: SectionProps & { portrait: 
                   <p>{item.description}</p>
                   <ul className="o-timeline-points">
                     {item.details.map((detail) => (
-                      <li key={detail}>{detail}</li>
+                      <li key={detail}><Arrow />{detail}</li>
                     ))}
                   </ul>
                 </article>
@@ -922,10 +910,10 @@ export default function Portfolio({
         <div className={`o-stack-ribbon ${compact ? 'is-static' : ''}`} aria-hidden="true">
           <ScrollVelocity
             texts={['TypeScript · React · Node.js · PostgreSQL']}
-            separator="✳"
+            separator={compact ? undefined : <Star />}
             velocity={24}
             fontSize="clamp(22px, 3vw, 43px)"
-            gap={30}
+            gap={compact ? 0 : 30}
             pauseOnHover
             disabled={still || compact}
           />
