@@ -63,12 +63,18 @@ export default function Trace({ items, paused }: { items: Stop[]; paused: boolea
               aria-hidden="true"
             >
               <path
+                className="tl-thread-desktop"
                 pathLength="1"
                 d={
                   i % 2 === 0
                     ? 'M0 0 C0 220 205 190 296 200 C401 212 357 115 301 184 C222 280 618 124 600 400'
                     : 'M0 0 C-6 222 122 252 300 200 S628 160 600 400'
                 }
+              />
+              <path
+                className="tl-thread-mobile"
+                pathLength="1"
+                d="M300 0 C-190 245 730 120 300 400"
               />
             </svg>
           )}

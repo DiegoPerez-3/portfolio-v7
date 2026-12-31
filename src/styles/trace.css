@@ -53,6 +53,9 @@
 .tl-stop:nth-child(even) .tl-thread {
   scale: -1 1;
 }
+.tl-thread-mobile {
+  display: none;
+}
 .tl-thread path {
   stroke: currentColor;
   stroke-width: 2.5;
@@ -182,8 +185,11 @@
     width: 24%;
     mask-image: linear-gradient(transparent 14%, black 22% 78%, transparent 86%);
   }
-  .tl-thread path {
-    d: path('M300 0 C-190 245 730 120 300 400');
+  .tl-thread-desktop {
+    display: none;
+  }
+  .tl-thread-mobile {
+    display: inline;
     stroke-width: 2;
   }
 }
