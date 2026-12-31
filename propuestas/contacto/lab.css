@@ -1,0 +1,258 @@
+.cl-switch,
+.cl h2 a {
+  display: flex;
+  align-items: center;
+}
+.cl-switch {
+  justify-content: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  font-size: 14px;
+}
+.cl-switch button {
+  min-height: 44px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.cl-switch span {
+  font-size: 12px;
+  margin-right: 0.2em;
+}
+.cl-switch button:hover {
+  color: var(--paper);
+}
+.cl-switch [aria-pressed='true'] {
+  color: var(--peach);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.cl:where(:not(.cl-postal)) h2 {
+  font: 800 clamp(80px, min(12vw, 20svh), 215px)/0.9 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+.cl h2 a {
+  gap: 0.08em;
+  width: fit-content;
+}
+.cl h2 svg {
+  width: 0.85em;
+  height: 0.85em;
+  color: var(--peach);
+  stroke-width: 2.4;
+}
+.cl h2 path {
+  stroke-width: 2.7;
+}
+.cl-links a:hover {
+  color: var(--peach);
+}
+.cl-saludo .cl-scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(18px, 3svh, 50px) 0 clamp(24px, 4svh, 72px);
+}
+.cl-saludo .cl-intro {
+  margin: clamp(16px, 2.5svh, 42px) auto clamp(10px, 2svh, 32px);
+}
+.cl-saludo h2 {
+  position: relative;
+  font-size: min(15vw, 17svh, 250px);
+  margin-top: -0.143em;
+}
+.cl-hello {
+  width: clamp(136px, min(18vw, 23svh), 320px);
+  aspect-ratio: 1/1.13;
+  clip-path: inset(-40% -65% 0);
+  position: relative;
+  pointer-events: none;
+}
+.cl-portrait {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  transform-origin: 60% 91%;
+  rotate: -7deg;
+  transition: rotate 0.5s cubic-bezier(0.2, 1.38, 0.3, 1);
+  --camiseta: white;
+  --rayas: #101013;
+}
+.cl-bubble {
+  position: absolute;
+  top: 0;
+  right: -43%;
+  width: 55%;
+  rotate: 9deg;
+  transition: transform 0.38s var(--ease);
+}
+.cl-bubble circle {
+  animation: cl-type 0.75s ease-in-out 2 alternate;
+}
+.cl-bubble circle:nth-of-type(2) {
+  animation-delay: 0.14s;
+}
+.cl-bubble circle:nth-of-type(3) {
+  animation-delay: 0.28s;
+}
+@keyframes cl-type {
+  from {
+    transform: translateY(0);
+  }
+  44% {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.cl-ready .cl-hello {
+  animation: cl-peek 0.72s cubic-bezier(0.18, 1.22, 0.3, 1);
+}
+.cl-ready .cl-bubble {
+  animation: cl-pop 0.45s 0.4s cubic-bezier(0.19, 1.48, 0.48, 1) backwards;
+}
+@keyframes cl-peek {
+  from {
+    translate: 0 34%;
+    opacity: 0;
+    rotate: 16deg;
+  }
+}
+@keyframes cl-pop {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+.cl-saludo .cl-scene:has(a:is(:hover, :focus-visible)) .cl-portrait {
+  rotate: 5deg;
+}
+.cl-saludo .cl-scene:has(a:is(:hover, :focus-visible)) .cl-bubble {
+  transform: rotate(-8deg) scale(1.1);
+}
+.cl-saludo .cl-scene:has(a:is(:hover, :focus-visible)) circle {
+  animation: cl-chat 0.82s infinite ease-in-out;
+}
+.cl-saludo .cl-scene:has(a:is(:hover, :focus-visible)) circle:nth-of-type(2) {
+  animation-delay: 0.13s;
+}
+.cl-saludo .cl-scene:has(a:is(:hover, :focus-visible)) circle:nth-of-type(3) {
+  animation-delay: 0.26s;
+}
+@keyframes cl-chat {
+  0%,
+  65%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+.cl-avion .cl-scene {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 3%;
+  align-items: center;
+  padding: clamp(52px, 8svh, 138px) 2%;
+}
+.cl-avion h2 {
+  font-size: min(10.6vw, 19svh, 168px);
+}
+.cl-avion .cl-intro {
+  margin: 1.25em 0 1.05em;
+  max-width: 37ch;
+}
+.cl-flight {
+  width: 100%;
+  position: relative;
+  display: block;
+  min-width: 0;
+  rotate: -5deg;
+  transition:
+    rotate 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+.cl-flight svg {
+  width: 100%;
+  overflow: visible;
+}
+.cl-flight:is(:hover, :focus-visible) {
+  transform: translate(2%, -4%);
+  rotate: -10deg;
+}
+.cl-glider {
+  transform-origin: 55% 42%;
+}
+.cl-ready .cl-glider {
+  animation: cl-fly 1.08s cubic-bezier(0.17, 0.74, 0.29, 1) both;
+}
+.cl-ready .cl-trail {
+  animation: cl-dash 1.22s var(--ease) both;
+}
+@keyframes cl-fly {
+  0% {
+    transform: translate(-235px, 124px) rotate(55deg) scale(0.14);
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-80px, 90px) rotate(-26deg) scale(0.68);
+  }
+  82% {
+    transform: translate(8px, -7px) rotate(4deg) scale(1.04);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes cl-dash {
+  from {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  .cl-switch {
+    gap: clamp(16px, 6vw, 34px);
+  }
+  .cl-switch button {
+    white-space: nowrap;
+  }
+  .cl-saludo .cl-scene {
+    padding: 32px 0;
+  }
+  .cl-saludo h2,
+  .cl-avion h2 {
+    font-size: min(18.75vw, 116px);
+  }
+  .cl-hello {
+    width: min(42vw, 21svh, 220px);
+  }
+  .cl-bubble {
+    width: 48%;
+    right: -32%;
+  }
+  .cl-avion .cl-scene {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 14px;
+    justify-content: center;
+    padding: 30px 0;
+  }
+  .cl-avion .cl-intro {
+    margin: 0.95em auto;
+  }
+  .cl-flight {
+    width: min(72vw, 38svh, 340px);
+    align-self: center;
+  }
+}

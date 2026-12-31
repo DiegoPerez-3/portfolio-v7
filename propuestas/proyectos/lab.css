@@ -1,0 +1,186 @@
+.pl-stage:has(.pl-switch) {
+  grid-template-rows: auto 1fr auto;
+}
+.pl-switch {
+  display: flex;
+  align-items: center;
+}
+.pl-switch {
+  gap: clamp(12px, 2vw, 36px);
+  justify-self: center;
+  z-index: 8;
+}
+.pl-switch button {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 44px;
+  text-transform: capitalize;
+}
+.pl-switch button span {
+  font-size: 12px;
+  margin-right: 3px;
+  color: #aaa39e;
+}
+.pl-switch button[aria-pressed='true'],
+.pl-switch button[aria-pressed='true'] span {
+  color: var(--peach);
+}
+.pl-switch button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.pl-sticker {
+  position: absolute;
+  width: clamp(62px, 7vw, 115px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 1.6%;
+  top: -6%;
+  left: -4%;
+  background: var(--peach);
+  color: var(--ink);
+  transform: rotate(-12deg);
+}
+.pl-foco .pl-sticker {
+  display: none;
+}
+/* Baraja: each print exits to reveal the sheet underneath. */
+.pl-baraja .pl-scene {
+  mask-image: linear-gradient(transparent, black 6%, black 98%, transparent);
+}
+.pl-baraja .pl-sticker,
+.pl-baraja .pl-caption {
+  opacity: calc(1 - var(--next));
+}
+.pl-baraja .pl-slide {
+  width: min(88%, 108cqh);
+  background: #262525;
+  box-shadow:
+    0 18px 52px #0006,
+    inset 0 0 0 1px #fff2;
+  border-radius: 18px;
+  padding: clamp(12px, 2.2cqh, 24px);
+  transform: translate3d(calc(-55% * var(--past)), calc(-118% * var(--past) - 3% * var(--next)), 0)
+    rotate(calc(-17deg * var(--past) + var(--tilt, 5deg) * var(--next))) scale(calc(1 - 0.04 * var(--next)));
+  opacity: clamp(0, calc(3 - var(--past) * 3), 1);
+  transform-origin: bottom left;
+}
+.pl-baraja .pl-slide:first-child {
+  z-index: 3;
+  background: #fff8ee;
+  color: var(--ink);
+}
+.pl-baraja .pl-slide:nth-child(2) {
+  z-index: 2;
+  --tilt: -4deg;
+  background: #353332;
+}
+.pl-baraja .pl-slide:nth-child(3) {
+  background: #ebc4a7;
+  color: var(--ink);
+}
+.pl-baraja .pl-slide:nth-child(odd) .pl-caption > span > span {
+  color: #4d4641;
+}
+.pl-baraja .pl-caption {
+  padding-inline: 1.2%;
+  padding-bottom: 0.7%;
+}
+.pl-baraja .pl-sticker {
+  box-shadow: 0 2px 0 #0002;
+  outline: 3px solid var(--ink);
+}
+.pl-baraja .pl-slide:nth-child(2) .pl-sticker {
+  background: var(--paper);
+  transform: rotate(10deg);
+}
+.pl-baraja .pl-slide:nth-child(3) .pl-sticker {
+  background: var(--ink);
+  color: var(--paper);
+  outline-color: var(--paper);
+}
+/* Carril: vertical scroll moves the entire strip. */
+.pl-carril .pl-slide {
+  width: min(74%, 125cqh);
+  transform: translate3d(calc(var(--offset) * 107%), 0, 0) scale(calc(1 - var(--depth) * 0.085));
+  opacity: calc(1 - var(--depth) * 0.64);
+}
+.pl-carril .pl-shot {
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px #fff3,
+    0 22px 45px #0004;
+}
+.pl-carril .pl-sticker {
+  top: auto;
+  bottom: -4%;
+  left: auto;
+  right: 4%;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 14%;
+  transform: rotate(7deg);
+}
+.pl-carril .pl-caption {
+  padding-top: clamp(20px, 3svh, 32px);
+}
+.pl-carril .pl-caption strong {
+  font-size: clamp(24px, 2.5vw, 44px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pl-switch button:hover {
+    color: var(--peach);
+  }
+}
+@media (max-width: 850px) {
+  .pl-carril .pl-caption strong {
+    font-size: clamp(21px, 4.3vw, 29px);
+  }
+  .pl-baraja .pl-slide {
+    width: min(94%, 100cqh);
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .pl-baraja .pl-slide:nth-child(2) {
+    --tilt: -3deg;
+  }
+  .pl-baraja .pl-shot,
+  .pl-carril .pl-shot {
+    aspect-ratio: 1.12;
+  }
+  .pl-baraja .pl-shot img,
+  .pl-carril .pl-shot img {
+    object-position: 35% top;
+  }
+  .pl-baraja .pl-caption {
+    padding-block: 20px 10px;
+  }
+  .pl-sticker {
+    width: 58px;
+    top: -6%;
+    left: -5%;
+    padding: 6px;
+  }
+  .pl-carril .pl-slide {
+    width: min(86%, 76cqh);
+  }
+  .pl-carril .pl-shot {
+    aspect-ratio: 0.95;
+  }
+  .pl-carril .pl-sticker {
+    bottom: -2%;
+  }
+  .pl-switch {
+    gap: 18px;
+  }
+  .pl-switch button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 850px) and (max-height: 700px) {
+  .pl-baraja .pl-shot,
+  .pl-carril .pl-shot {
+    aspect-ratio: 1.7;
+  }
+}
+.pl-baraja .pl-slide, .pl-carril .pl-slide { transition: transform .58s var(--ease), opacity .48s var(--ease); }

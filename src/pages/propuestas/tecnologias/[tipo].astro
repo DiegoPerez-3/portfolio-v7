@@ -1,0 +1,14 @@
+---
+import PortfolioPage from '../../../components/PortfolioPage.astro';
+import { techLayouts } from '../../../../propuestas/tecnologias/TechLab';
+import '../../../../propuestas/tecnologias/lab.css';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return techLayouts.flatMap(techPreview => (['es', 'en'] as const).map(lang => ({
+    params: { tipo: techPreview + (lang === 'en' ? '-en' : '') },
+    props: { lang, techPreview },
+  })));
+}
+---
+<PortfolioPage {...Astro.props} />

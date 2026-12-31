@@ -1,13 +1,9 @@
-.dp-mark {
+.jp-mark {
   display: inline-block;
-  font-family: var(--font-display, 'Bricolage Grotesque Variable', sans-serif);
-  font-weight: 700;
+  font-family: var(--font-body, 'DM Sans Variable', sans-serif);
+  font-weight: 800;
   font-kerning: normal;
-  letter-spacing: -.065em;
+  letter-spacing: -.09em;
   line-height: 1;
   white-space: nowrap;
-}
-
-.dp-mark > span {
-  color: var(--amber, var(--accent));
 }

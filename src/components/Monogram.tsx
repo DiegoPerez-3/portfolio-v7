@@ -2,8 +2,8 @@ import './Monogram.css';
 
 export default function Monogram() {
   return (
-    <span className="dp-mark" aria-hidden="true">
-      DP<span>.</span>
+    <span className="jp-mark" aria-hidden="true">
+      JP
     </span>
   );
 }

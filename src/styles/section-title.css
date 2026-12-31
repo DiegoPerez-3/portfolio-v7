@@ -1,0 +1,67 @@
+.section-title,
+.tl-head h2,
+.sl-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
+  font: 800 var(--section-title)/0.95 var(--poster);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+.section-title > svg,
+.sl-head .shop {
+  flex: none;
+  width: 1.5em;
+  height: 1em;
+  overflow: visible;
+}
+.title-gear,
+.title-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.title-hand {
+  transform-origin: 111px 70px;
+}
+.title-tassel {
+  transform-origin: 120px 46px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='active'] .section-title.in-view > svg {
+    animation: title-lift 0.52s 0.08s cubic-bezier(0.2, 1.48, 0.36, 1) backwards;
+  }
+  @keyframes title-lift {
+    from {
+      opacity: 0.1;
+      transform: translateY(0.2em) rotate(-16deg) scale(0.86);
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .section-title
+    :is(.title-flight, .title-gear, .title-heart, .title-hand, .title-tassel, .title-letter, .shop-pointer) {
+    transition: transform 0.29s cubic-bezier(0.16, 1.44, 0.34, 1);
+  }
+  .section-title:hover .title-flight {
+    transform: translate(8px, -8px);
+  }
+  .section-title:hover .shop-pointer {
+    transform: translate(-12px, -12px);
+  }
+  .section-title:hover .title-gear {
+    transform: rotate(90deg);
+  }
+  .section-title:hover .title-heart {
+    transform: scale(1.24) rotate(9deg);
+  }
+  .section-title:hover .title-hand {
+    transform: rotate(100deg);
+  }
+  .section-title:hover .title-tassel {
+    transform: rotate(-26deg);
+  }
+  .section-title:hover .title-letter {
+    transform: translateY(-10px);
+  }
+}

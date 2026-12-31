@@ -1,0 +1,14 @@
+---
+import PortfolioPage from '../../../components/PortfolioPage.astro';
+import { educationLayouts } from '../../../../propuestas/formacion/EducationLab';
+import '../../../../propuestas/formacion/lab.css';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return educationLayouts.flatMap(educationPreview => (['es', 'en'] as const).map(lang => ({
+    params: { tipo: educationPreview + (lang === 'en' ? '-en' : '') },
+    props: { lang, educationPreview },
+  })));
+}
+---
+<PortfolioPage {...Astro.props} />

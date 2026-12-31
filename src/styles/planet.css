@@ -1,0 +1,107 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/planet/barlow-condensed.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+.planet-hero {
+  --camiseta: #fff;
+  --rayas: #101013;
+  --pelo: #23191c;
+  --accent: #ff384c;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
+  isolation: isolate;
+  overflow: hidden;
+  color: #faf6f5;
+  background:
+    radial-gradient(ellipse 56% 64% at 50% 0%, #37333e, #1f1f28 49%, transparent),
+    radial-gradient(ellipse 34% 59% at 50% 99%, #34333c, #0c0d10 82%);
+}
+.planet-hero::after, .carbon-backdrop::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.056;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+
+.planet-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.planet-light canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.planet-person {
+  position: absolute;
+  aspect-ratio: 1440/2432;
+  pointer-events: none;
+}
+.planet-person > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.planet-person #contorno {
+  display: inline;
+  /* La mitad del trazo queda cubierta por el personaje. */
+  stroke-width: clamp(2.4px, 0.22vw, 3.4px);
+}
+.planet-person .pupila {
+  transition: transform 0.13s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planet-person :is(#cabeza, #contorno-cabeza) {
+    transform-origin: 867px 1270px;
+    animation: planet-tilt 7s ease-in-out infinite;
+  }
+  .planet-person :is(#mechon, #contorno-mechon) {
+    transform-origin: 1060px 236px;
+    animation: planet-tilt 3.5s ease-in-out infinite reverse;
+  }
+  .planet-person .ojo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: planet-blink 5.7s infinite;
+  }
+}
+.planet-hero[data-visible='false'] .planet-person * {
+  animation-play-state: paused;
+}
+@keyframes planet-tilt {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes planet-blink {
+  0%,
+  69%,
+  73%,
+  100% {
+    transform: scaleY(1);
+  }
+  71% {
+    transform: scaleY(0.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-light {
+    display: none;
+  }
+  .planet-person .pupila {
+    transition: none;
+  }
+}

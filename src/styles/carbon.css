@@ -1,0 +1,375 @@
+:root {
+  --carbon-type: #242424;
+}
+.o-stack-ribbon {
+  position: relative;
+  user-select: none;
+  color: #090909;
+}
+.o-stack-ribbon > svg {
+  position: absolute;
+}
+.o-stack-ribbon > section {
+  height: clamp(54px, 8.5svh, 94px);
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  filter: url('#stack-cutout');
+}
+.o-stack-ribbon .o-star {
+  display: inline-block;
+  vertical-align: -0.03em;
+  width: 0.82em;
+  height: 0.82em;
+}
+.o-stack-ribbon .rb-parallax[data-static] .rb-scroller {
+  justify-content: center;
+  font-size: clamp(13px, 3.5vw, 34px) !important;
+}
+.o-stack-ribbon .rb-parallax[data-static] .rb-scroller > span > span {
+  display: none;
+}
+.carbon-hero {
+  --pelo: #21181b;
+  --margin: clamp(20px, 4.4vw, 96px);
+  min-height: 440px;
+  color: #fff8ee;
+  background: transparent;
+}
+.carbon-hero::after {
+  content: none;
+}
+[data-motion]:has(.carbon-backdrop) {
+  isolation: isolate;
+}
+.carbon-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #090909;
+}
+.carbon-backdrop::before {
+  opacity: 0.085;
+}
+.carbon-backdrop .planet-light {
+  filter: grayscale(1);
+  mix-blend-mode: screen;
+}
+.carbon-role {
+  position: absolute;
+  left: var(--margin);
+  bottom: clamp(20px, 5.8svh, 100px);
+  font: 600 clamp(20px, 2.2vw, 48px)/0.99 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.carbon-role span:last-child {
+  display: block;
+}
+.carbon-name {
+  position: absolute;
+  top: 39%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  font:
+    800 31vw/1 'Barlow Condensed',
+    Impact,
+    sans-serif;
+  letter-spacing: -0.018em;
+  padding-right: 0.018em;
+  text-transform: uppercase;
+  color: var(--carbon-type);
+  user-select: none;
+  pointer-events: none;
+}
+.carbon-name > span {
+  position: relative;
+}
+.carbon-name > span > span {
+  display: block;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* The outer letter stays put so lifting the glyph never breaks hover. */
+  [data-motion='active'] .carbon-name > span::after {
+    content: '';
+    position: absolute;
+    inset: 10% 0;
+    pointer-events: auto;
+  }
+  .carbon-name > span > span {
+    transition:
+      transform 380ms cubic-bezier(0.22, 1.54, 0.32, 1),
+      color 260ms ease-out;
+  }
+  .carbon-name > :is(:hover + span, :has(+ span:hover)) > span {
+    transform: translateY(-0.028em);
+    color: #2b2b2b;
+  }
+  .carbon-name > span:hover > span {
+    transform: translateY(-0.105em) scale(0.96);
+    color: #404040;
+    transition-duration: 240ms, 160ms;
+  }
+}
+.carbon-hero .planet-person {
+  left: 52%;
+  height: min(111%, 94vw);
+  bottom: clamp(-26%, 85% - 94vw, -7%);
+  transform: translateX(-50%) rotate(-8deg);
+}
+.carbon-portrait,
+.carbon-art,
+.carbon-art > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.carbon-portrait {
+  position: relative;
+}
+.carbon-art #contorno {
+  stroke-width: clamp(2.8px, 0.24vw, 4.5px);
+}
+.carbon-face {
+  position: absolute;
+  left: 7%;
+  top: 5%;
+  width: 86%;
+  height: 50%;
+  background: transparent;
+  padding: 0;
+  pointer-events: auto;
+  border-radius: 53% 47% 55% 45% / 53% 51% 49% 47%;
+  touch-action: manipulation;
+}
+.carbon-marks {
+  position: absolute;
+  left: 88%;
+  top: 7%;
+  width: 19%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+.carbon-art :is(.ojo, #ojos-cerrados, #sonrisa, #sonrisa-abierta, #rubor) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.carbon-art :is(#ojos-cerrados, #sonrisa-abierta) {
+  scale: 0.86 0.52;
+}
+[data-smiling='true'] .carbon-art .ojo {
+  animation: none;
+  scale: 1 0.06;
+}
+[data-smiling='true'] .carbon-art :is(.ojo, #sonrisa) {
+  opacity: 0;
+}
+[data-smiling='true'] .carbon-art :is(#ojos-cerrados, #sonrisa-abierta) {
+  opacity: 1;
+  scale: 1;
+}
+[data-smiling='true'] .carbon-art #rubor {
+  opacity: 0.48;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carbon-art :is(.ojo, #ojos-cerrados, #sonrisa, #sonrisa-abierta, #rubor) {
+    transition:
+      opacity 120ms ease-out,
+      scale 170ms ease-out;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .carbon-hero {
+    min-height: 500px;
+  }
+  .carbon-hero .planet-person {
+    left: 53%;
+    height: min(98vw, 85%);
+    bottom: -9%;
+  }
+  .carbon-name {
+    top: 27%;
+    font-size: 31.5vw;
+  }
+  .carbon-marks {
+    top: 5%;
+    left: 84%;
+    width: 16%;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .carbon-hero .planet-person {
+    height: min(145vw, 78%);
+    bottom: -9%;
+  }
+  .carbon-name {
+    top: 28%;
+  }
+}
+@media (min-width: 621px) and (max-aspect-ratio: 1/1) {
+  .carbon-name {
+    top: 20%;
+    font-size: min(31.5vw, 25svh);
+  }
+}
+@media (max-width: 620px) {
+  .carbon-role {
+    top: max(72px, 13%);
+    bottom: auto;
+    font-size: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .carbon-role span:last-child {
+    display: inline;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .carbon-hero {
+    min-height: 265px;
+  }
+  .carbon-role {
+    bottom: 10px;
+    top: auto;
+    left: var(--margin);
+    transform: none;
+  }
+  .carbon-role span:last-child {
+    display: block;
+  }
+  .carbon-name {
+    top: 45%;
+  }
+}
+@media (forced-colors: active) {
+  .carbon-name {
+    display: none;
+  }
+}
+
+/* The outer letters enter once. The inner spans stay free for pointer motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro]
+    :is(.carbon-name > span, .carbon-portrait, .carbon-marks, .carbon-role, .index-logo, .index-toggle) {
+    animation-play-state: running !important;
+    animation-timing-function: cubic-bezier(0.19, 0.88, 0.28, 1);
+    animation-fill-mode: backwards;
+  }
+  html[data-intro] .carbon-name > span {
+    animation-name: carbon-letter;
+    animation-duration: 0.66s;
+  }
+  html[data-intro] .carbon-portrait {
+    animation-name: carbon-arrive;
+    animation-delay: 0.09s;
+    animation-duration: 0.86s;
+    transform-origin: 50% 85%;
+  }
+  html[data-intro] .carbon-marks {
+    animation-name: carbon-pop;
+    animation-duration: 0.44s;
+    animation-delay: 0.54s;
+    transform-origin: left bottom;
+  }
+  html[data-intro] .carbon-role {
+    animation-name: carbon-caption;
+    animation-delay: 0.34s;
+    animation-duration: 0.5s;
+  }
+  html[data-intro] :is(.index-logo, .index-toggle) {
+    animation-name: carbon-nav;
+    animation-delay: 0.19s;
+    animation-duration: 0.46s;
+  }
+  @keyframes carbon-letter {
+    from {
+      opacity: 0;
+      translate: 0 0.29em;
+      rotate: 5deg;
+    }
+  }
+  @keyframes carbon-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(23%) rotate(8deg);
+    }
+    39% {
+      opacity: 1;
+    }
+    69% {
+      transform: translateY(-1.6%) rotate(-1.4deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes carbon-pop {
+    from {
+      opacity: 0;
+      scale: 0.5;
+      rotate: 12deg;
+    }
+    60% {
+      scale: 1.13;
+      rotate: -4deg;
+    }
+  }
+  @keyframes carbon-caption {
+    from {
+      opacity: 0;
+      translate: 0 15px;
+    }
+  }
+  @keyframes carbon-nav {
+    from {
+      opacity: 0;
+      translate: 0 -14px;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .carbon-art :is(#cuerpo, #cabeza) {
+    pointer-events: visiblePainted;
+  }
+  .carbon-art #cejas path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 260ms cubic-bezier(0.22, 1.48, 0.4, 1);
+  }
+  .carbon-art #sonrisa {
+    transition:
+      d 220ms ease-out,
+      fill 220ms ease-out,
+      opacity 120ms ease-out;
+  }
+  [data-motion='active'] .planet-person:hover #cejas path:first-child {
+    transform: translate(7px, -22px) rotate(-3deg);
+  }
+  [data-motion='active'] .planet-person:hover #cejas path:last-child {
+    transform: translate(28px, -30px) rotate(3deg);
+  }
+  [data-motion='active'] .planet-person[data-smiling='false']:hover .ojo {
+    scale: 1.03 1.06;
+  }
+  [data-motion='active'] .planet-person[data-smiling='false']:hover #sonrisa {
+    d: path('M635 1162Q727 1173 805 1105Q735 1213 635 1162Z');
+    fill: #b75f47;
+  }
+  [data-motion='active'] .planet-person[data-smiling='false']:hover #rubor {
+    opacity: 0.36;
+  }
+  .carbon-marks {
+    transition:
+      rotate 0.24s ease-out,
+      scale 0.24s ease-out;
+  }
+  [data-motion='active'] .planet-person:hover .carbon-marks {
+    rotate: 6deg;
+    scale: 1.1;
+  }
+}

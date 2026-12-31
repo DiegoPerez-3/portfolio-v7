@@ -27,6 +27,8 @@ The full upstream **MIT + Commons Clause License Condition v1.0**, including cop
 
 ## Dependencies and fonts
 
+- [Barlow Condensed](https://github.com/jpt/barlow) is bundled under the [SIL Open Font License 1.1](public/licenses/barlow-condensed.txt).
+
 - [GSAP](https://gsap.com/), ScrollTrigger, SplitText and [@gsap/react](https://github.com/greensock/react): package licenses are included in their distributions. GSAP is available under its [standard license](https://gsap.com/community/standard-license/).
 - [Motion](https://motion.dev/), [React](https://react.dev/) and [Astro](https://astro.build/): license notices are included in their respective packages.
 - [Bricolage Grotesque](https://fontsource.org/fonts/bricolage-grotesque) and [DM Sans](https://fontsource.org/fonts/dm-sans): locally hosted through Fontsource; their font licenses are included in the installed packages.

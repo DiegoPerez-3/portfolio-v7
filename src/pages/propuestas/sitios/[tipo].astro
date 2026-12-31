@@ -1,0 +1,14 @@
+---
+import PortfolioPage from '../../../components/PortfolioPage.astro';
+import { siteLayouts } from '../../../../propuestas/sitios/SiteLab';
+import '../../../../propuestas/sitios/lab.css';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return siteLayouts.flatMap(sitePreview => (['es', 'en'] as const).map(lang => ({
+    params: { tipo: sitePreview + (lang === 'en' ? '-en' : '') },
+    props: { lang, sitePreview },
+  })));
+}
+---
+<PortfolioPage {...Astro.props} />

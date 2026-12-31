@@ -1,0 +1,13 @@
+---
+import PortfolioPage from '../../../components/PortfolioPage.astro';
+import { layouts } from '../../../../propuestas/proyectos/ProjectLab';
+import '../../../../propuestas/proyectos/lab.css';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return layouts.flatMap(preview => (['es','en'] as const).map(lang => ({
+    params:{tipo: preview + (lang==='en' ? '-en':'')}, props:{lang,preview}
+  })));
+}
+---
+<PortfolioPage {...Astro.props} />

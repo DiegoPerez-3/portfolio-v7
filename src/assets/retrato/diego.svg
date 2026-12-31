@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 0 1440 2432" role="img" aria-labelledby="retrato-titulo">
+  <title id="retrato-titulo">Diego con camiseta a rayas</title>
+  <defs>
+    <linearGradient id="piel" x2=".15" y2="1">
+      <stop stop-color="#ffdab7"/><stop offset="1" stop-color="#ffd2ad"/>
+    </linearGradient>
+    <linearGradient id="oreja-i" x2="0" y2="1">
+      <stop stop-color="#ffb57e"/><stop offset="1" stop-color="#ffd4ad"/>
+    </linearGradient>
+    <linearGradient id="oreja-d">
+      <stop stop-color="#ffb880"/><stop offset="1" stop-color="#ffdab6"/>
+    </linearGradient>
+    <linearGradient id="sombra-cuello" gradientUnits="userSpaceOnUse" x1="850" y1="1294" x2="887" y2="1410">
+      <stop stop-color="#ffa96f"/>
+      <stop offset=".55" stop-color="#ffc493"/>
+      <stop offset="1" stop-color="#ffd5af"/>
+    </linearGradient>
+    <linearGradient id="iris" x2="0" y2="1">
+      <stop offset=".46" stop-color="#2f1715"/><stop offset="1" stop-color="#b6600c"/>
+    </linearGradient>
+    <path id="molde" vector-effect="non-scaling-stroke" d="M503 2432Q650 1900 794 1545L818 1489C819 1532 910 1456 957 1391Q1179 1793 1274 2273Q1233 2288 1197 2299L1210 2432Z"/>
+    <clipPath id="tela"><use href="#molde"/></clipPath>
+    <ellipse id="ojo-i" cx="486" cy="994" rx="84" ry="132" transform="rotate(-13 486 994)"/>
+    <ellipse id="ojo-d" cx="866" cy="906" rx="127" ry="157" transform="rotate(-10 866 906)"/>
+    <clipPath id="parpado-i"><use href="#ojo-i"/></clipPath>
+    <clipPath id="parpado-d"><use href="#ojo-d"/></clipPath>
+    <path id="cabello" vector-effect="non-scaling-stroke" d="M382 977C259 904 201 805 228 705Q184 730 165 791C99 673 171 554 279 504C204 486 163 421 183 367C209 411 293 412 354 350C462 246 577 185 689 168C579 145 466 180 399 247C450 90 686 -22 913 153Q996 165 1055 220L1090 234C1237 211 1332 345 1383 471Q1403 528 1434 550Q1396 556 1342 518Q1430 666 1366 804C1276 802 1188 885 1126 978Q1132 826 1077 698Q925 630 854 493C749 610 597 718 508 735Q588 646 615 563Q489 673 391 711Q357 784 354 849Q363 912 382 977Z"/>
+    <path id="base-mechon" vector-effect="non-scaling-stroke" d="M1036 290C1048 188 1016 102 935 56C1023 48 1125 128 1103 232Q1098 263 1096 290Z"/>
+  </defs>
+  <!-- Las piezas de color cubren los trazos interiores del contorno. -->
+  <g id="contorno" display="none" stroke="white" stroke-linejoin="round" fill="none">
+    <use href="#cuello"/>
+    <use href="#molde"/>
+    <g id="contorno-cabeza">
+      <use href="#oreja-izquierda"/>
+      <use href="#oreja-derecha"/>
+      <use href="#cara"/>
+      <use href="#cabello"/>
+      <use id="contorno-mechon" href="#base-mechon"/>
+    </g>
+  </g>
+  <g id="cuerpo">
+    <path id="cuello" vector-effect="non-scaling-stroke" fill="url(#sombra-cuello)" d="M777 1240Q826 1395 835 1462L804 1522L924 1560L957 1392Q930 1295 919 1190Z"/>
+    <use id="camiseta" href="#molde" fill="var(--camiseta,#442929)"/>
+    <g clip-path="url(#tela)">
+      <g id="rayas" fill="var(--rayas,#ffe4c5)">
+        <path id="pecho" d="M720 1611C850 1624 975 1580 1110 1587L1110 1627C980 1622 850 1660 720 1649Z"/>
+        <use href="#pecho" y="64"/>
+        <path id="torso" d="M600 1916Q750 1918 891 1938L880 1979Q730 1960 600 1962Z"/>
+        <use href="#torso" y="68" x="-18"/>
+        <path id="manga" d="M891 1938L904 1893Q1048 1869 1205 1880L1220 1930Q1042 1918 891 1938Z"/>
+        <use href="#manga" y="72" x="-18"/>
+        <path d="M522 2222Q680 2220 821 2236L813 2280Q680 2264 520 2268ZM500 2292Q820 2288 1230 2356L1230 2402Q820 2331 500 2339Z"/>
+      </g>
+      <path fill-opacity=".28" d="M810 2304L1274 2273L1199 2299L1115 2316L930 2322Z"/>
+      <path id="cadena" fill="none" stroke="#ecc299" stroke-width="12" d="M795 1530C755 1730 799 1792 860 1735Q913 1680 986 1427"/>
+    </g>
+    <path id="brazo" fill="url(#piel)" d="M936 2291L1134 2277L1097 2432H915Z"/>
+  </g>
+  <g id="cabeza">
+    <g id="orejas" fill="url(#piel)">
+      <path id="oreja-izquierda" vector-effect="non-scaling-stroke" d="M382 977C293 964 233 1026 232 1072C228 1174 318 1261 440 1240L505 1180Z"/>
+      <path fill="url(#oreja-i)" d="M237 1049Q322 1077 402 1124Q397 1190 440 1239C300 1260 214 1125 237 1049Z"/>
+      <path id="oreja-derecha" vector-effect="non-scaling-stroke" d="M1125 979C1225 816 1345 775 1431 820C1565 887 1440 1119 1286 1140Q1203 1153 1117 1108L1063 1070Z"/>
+      <path fill="url(#oreja-d)" d="M1176 1064Q1258 1024 1235 995L1220 986Q1350 875 1465 893C1453 1013 1300 1125 1176 1064Z"/>
+    </g>
+    <path id="cara" vector-effect="non-scaling-stroke" fill="url(#piel)" d="M354 842C361 905 377 964 394 1024Q387 1176 442 1240C513 1319 684 1339 803 1309Q865 1296 928 1268Q1038 1208 1118 1109L1155 1004L1200 810L1010 470L850 380L330 595Z"/>
+    <g id="pelo" fill="var(--pelo,#301b19)">
+      <use id="mechon" href="#base-mechon"/>
+      <use href="#cabello"/>
+      <g id="cejas">
+        <path d="M373 849C366 789 406 735 451 730Q470 743 479 776Q407 792 373 849Z"/>
+        <path d="M646 705C704 641 815 629 887 707Q759 677 673 746Q653 729 646 705Z"/>
+      </g>
+    </g>
+    <g fill="#ffefe0">
+      <g class="ojo">
+        <use href="#ojo-i" x="-10" y="-10" fill="#ffc496"/>
+        <use href="#ojo-i"/>
+        <g clip-path="url(#parpado-i)">
+          <g class="pupila" fill="white">
+            <ellipse cx="515" cy="988" rx="57" ry="89" transform="rotate(-13 515 988)" fill="url(#iris)"/>
+            <circle cx="456" cy="961" r="17"/>
+          </g>
+        </g>
+      </g>
+      <g class="ojo">
+        <use href="#ojo-d" x="-9" y="-14" fill="#ffc496"/>
+        <use href="#ojo-d"/>
+        <g clip-path="url(#parpado-d)">
+          <g class="pupila" fill="white">
+            <ellipse cx="913" cy="905" rx="81" ry="101" transform="rotate(-9 913 905)" fill="url(#iris)"/>
+            <circle cx="859" cy="838" r="27"/><circle cx="831" cy="885" r="13"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="rubor" fill="#ff954e" opacity=".22">
+      <ellipse cx="458" cy="1176" rx="52" ry="57"/><circle cx="989" cy="1094" r="71"/>
+    </g>
+    <path fill="#ffb578" d="M608 1052Q656 1042 696 1088Q652 1121 609 1108Q589 1093 608 1052Z"/>
+    <path fill="#e4793a" d="M610 1098Q614 1077 632 1103ZM657 1096Q657 1067 683 1086Q669 1086 657 1096Z"/>
+    <path id="sonrisa" fill="#f59a65" d="M648 1170Q726 1153 791 1114Q734 1186 648 1170Z"/>
+    <g id="ojos-cerrados" opacity="0" fill="none" stroke="#32191a" stroke-linecap="round" stroke-width="18">
+      <path d="M422 1017Q460 937 539 988"/>
+      <path d="M761 947Q850 831 963 902"/>
+    </g>
+    <g id="sonrisa-abierta" opacity="0">
+      <path fill="#562328" d="M603 1160Q694 1173 831 1102C813 1260 670 1281 603 1160Z"/>
+      <path fill="#fff6e6" d="M606 1161Q716 1167 827 1104L810 1141Q732 1194 624 1184Z"/>
+      <path fill="#ef7067" d="M676 1229Q714 1187 784 1201Q740 1253 676 1229Z"/>
+    </g>
+  </g>
+</svg>

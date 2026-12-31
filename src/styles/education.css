@@ -1,0 +1,337 @@
+.ed {
+  --ease: cubic-bezier(0.2, 0.78, 0.23, 1);
+  --gutter: max(var(--edge), (100vw - 1520px)/2);
+  padding: clamp(90px, 12svh, 148px) var(--gutter) clamp(44px, 6svh, 92px);
+  overflow: clip;
+}
+.ed-header,
+.ed-links,
+.ed-summaries button,
+.ed-pocket > span {
+  display: flex;
+  align-items: center;
+}
+.ed-header {
+  justify-content: space-between;
+  padding-bottom: clamp(12px, 2svh, 25px);
+  border-bottom: 1px solid var(--line);
+}
+.ed-text {
+  max-width: 56ch;
+}
+.ed-meta {
+  color: var(--peach);
+  font-size: clamp(14px, 1.14vw, 20px);
+  font-weight: 500;
+  text-wrap: balance;
+}
+.ed-text h3 {
+  margin: 0.4em 0;
+  font-size: clamp(32px, min(3.65vw, 6.1svh), 66px);
+  line-height: 1.02;
+  max-width: 24ch;
+}
+.ed-links {
+  gap: 0 1.7em;
+  flex-wrap: wrap;
+  margin-top: 1em;
+  font-size: clamp(15px, 1.2vw, 21px);
+}
+.ed-links a:hover {
+  color: var(--peach);
+}
+.ed-art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ed-summary p {
+  max-width: 56ch;
+}
+.ed-seen .ed-text {
+  animation: ed-up 0.52s var(--ease) both;
+}
+@keyframes ed-up {
+  from {
+    transform: translateY(15px);
+    opacity: 0.12;
+  }
+}
+
+/* Carpeta */
+.ed-feature {
+  display: grid;
+  grid-template-columns: 0.91fr 1.09fr;
+  gap: 8%;
+  align-items: center;
+  padding: clamp(56px, 9svh, 110px) 3% clamp(52px, 8svh, 110px);
+}
+.ed-folder {
+  width: min(96%, clamp(260px, 52svh, 530px));
+  container-type: inline-size;
+  justify-self: center;
+  aspect-ratio: 1.18;
+  transform: rotate(-6deg);
+  display: block;
+  position: relative;
+  perspective: 900px;
+  isolation: isolate;
+}
+.ed-back,
+.ed-sheet,
+.ed-folder img,
+.ed-pocket,
+.ed-pocket > svg,
+.ed-ribbon {
+  position: absolute;
+}
+.ed-back {
+  inset: 17% 0 0;
+  background: #343330;
+  border: 1px solid #66625e;
+  border-radius: 4% / 6%;
+  box-shadow: 0 20px 50px #0009;
+}
+.ed-sheet,
+.ed-folder img {
+  width: 88%;
+  top: 5%;
+  left: 6%;
+  rotate: 2deg;
+  border-radius: 2%;
+  box-shadow:
+    0 1px 4px #0005,
+    0 8px 22px #0003;
+}
+.ed-sheet {
+  height: 76%;
+  background: #8e8880;
+  rotate: 8deg;
+  top: 9%;
+  transition: transform 0.6s var(--ease);
+}
+.ed-folder img {
+  transform-origin: 50% 90%;
+  filter: grayscale(1) sepia(0.12);
+  transition:
+    transform 0.65s var(--ease),
+    filter 0.42s;
+}
+.ed-pocket {
+  inset: auto 0 0;
+  height: 48%;
+  transform-origin: 50% 100%;
+  transition: rotate 0.56s var(--ease);
+  filter: drop-shadow(0 -4px 6px #0003);
+}
+.ed-pocket > svg {
+  width: 100%;
+  height: 100%;
+  fill: #242321;
+  stroke: #575550;
+  stroke-width: 1.6;
+}
+.ed-pocket > span {
+  position: absolute;
+  inset: 15% auto 0 8%;
+  gap: 0.55em;
+  color: var(--paper);
+  font-size: clamp(12px, 5.5cqw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.ed-pocket .ed-art {
+  width: 2em;
+}
+.ed-ribbon {
+  width: 24%;
+  bottom: -6%;
+  right: 6%;
+  rotate: 16deg;
+  transform-origin: 50% 32%;
+  filter: drop-shadow(0 5px 2px #0006);
+  transition: rotate 0.5s var(--ease);
+}
+.ed-seen .ed-folder {
+  animation: ed-file 0.87s var(--ease) both;
+}
+.ed-seen .ed-ribbon {
+  animation: ed-seal 0.56s 0.42s cubic-bezier(0.17, 1.45, 0.29, 1) backwards;
+}
+@keyframes ed-file {
+  from {
+    transform: translate(-8%, 16%) rotate(-13deg);
+    opacity: 0.15;
+  }
+}
+@keyframes ed-seal {
+  from {
+    scale: 1.7;
+    opacity: 0;
+  }
+}
+.ed-folder:is(:hover, :focus-visible) img {
+  filter: none;
+  transform: translateY(-15%) rotate(7deg);
+}
+.ed-folder:is(:hover, :focus-visible) .ed-sheet {
+  transform: rotate(-13deg);
+}
+.ed-folder:is(:hover, :focus-visible) .ed-pocket {
+  rotate: x -22deg;
+}
+.ed-folder:is(:hover, :focus-visible) .ed-ribbon {
+  rotate: 5deg;
+}
+.ed-summaries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+}
+.ed-summaries article {
+  border-top: 1px solid var(--line);
+}
+.ed-summaries h3 {
+  font-size: clamp(21px, 1.8vw, 34px);
+}
+.ed-summaries button {
+  width: 100%;
+  gap: 0.9em;
+  text-align: left;
+  padding: 1.1em 0;
+  letter-spacing: -0.025em;
+  font-weight: 550;
+}
+.ed-summaries .ed-art {
+  width: 2.2em;
+  flex: none;
+  rotate: -9deg;
+  transition: rotate 0.42s var(--ease);
+}
+.ed-summaries small {
+  display: block;
+  margin-top: 0.48em;
+  font-size: clamp(14px, 1.1vw, 19px);
+  letter-spacing: normal;
+  line-height: 1.3;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ed-summaries .o-plus {
+  margin-left: auto;
+  font-size: 16px;
+}
+.ed-summaries [aria-expanded='true'] .o-plus {
+  transform: rotate(45deg);
+}
+.ed-summaries button:is(:hover, [aria-expanded='true']) .ed-art {
+  rotate: 4deg;
+  color: var(--peach);
+}
+.ed-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.ed-fold p {
+  overflow: hidden;
+  max-width: 46ch;
+}
+.ed-fold strong {
+  color: var(--peach);
+  font-weight: 500;
+}
+.ed-summaries [data-open='true'] .ed-fold {
+  grid-template-rows: 1fr;
+}
+.o-motion-paused .ed * {
+  animation: none !important;
+}
+@media (max-width: 1000px) {
+  .ed-feature {
+    padding-inline: 0;
+    gap: 5%;
+  }
+  .ed-folder {
+    width: 100%;
+  }
+  .ed-links {
+    gap: 0 1em;
+  }
+}
+@media (max-width: 760px) {
+  .ed {
+    padding-top: 78px;
+  }
+  .ed-header {
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 3px;
+  }
+  .ed-header:has(> :only-child) {
+    align-items: start;
+    padding-bottom: 12px;
+  }
+  .ed-text h3 {
+    font-size: clamp(26px, 6vw, 36px);
+    margin: 0.4em 0;
+  }
+  .ed-summary p {
+    font-size: 15px;
+    line-height: 1.46;
+  }
+  .ed-meta {
+    line-height: 1.3;
+  }
+  .ed-links {
+    margin-top: 0.65em;
+    gap: 0 1.3em;
+    font-size: 14px;
+  }
+  .ed-feature {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 38px 0 19px;
+  }
+  .ed-folder {
+    width: min(68%, clamp(220px, 33svh, 320px));
+  }
+  .ed-pocket > span {
+    left: 6%;
+    gap: 0.35em;
+  }
+  .ed-summaries {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ed-summaries button {
+    padding: 0.95em 0;
+    gap: 0.7em;
+  }
+  .ed-summaries .ed-art {
+    width: 1.95em;
+  }
+  .ed-summaries [data-open='true'] .ed-fold {
+    padding-bottom: 20px;
+  }
+  .ed-fold p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .ed-links {
+    gap: 0 12px;
+  }
+  .ed-links .o-arrow {
+    width: 16px;
+  }
+  .ed-folder {
+    width: 74%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

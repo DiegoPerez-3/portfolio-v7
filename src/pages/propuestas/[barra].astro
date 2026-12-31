@@ -1,0 +1,29 @@
+---
+import NavbarLab, { variants } from '../../../propuestas/navbar/NavbarLab';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/dm-sans';
+import '../../styles/portfolio.css';
+import '../../styles/planet.css';
+import '../../styles/carbon.css';
+import '../../../propuestas/navbar/navbar.css';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV
+    ? variants.map((variant) => ({ params: { barra: variant }, props: { variant } }))
+    : [];
+}
+const { variant } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="robots" content="noindex" />
+    <title>DiegoJP · {variant}</title>
+  </head>
+  <body>
+    <NavbarLab initial={variant} client:load />
+  </body>
+</html>
