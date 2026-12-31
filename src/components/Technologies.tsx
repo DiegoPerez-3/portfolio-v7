@@ -2,7 +2,7 @@ import SectionTitle from './SectionTitle';
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { getCapabilities, type Translate } from '../data/portfolio';
 import CapabilityIcon from './CapabilityIcon';
-import { Arrow } from './PortfolioIcons';
+import { Arrow, Star } from './PortfolioIcons';
 import '../styles/technologies.css';
 
 type Skill = ReturnType<typeof getCapabilities>[number];
@@ -19,6 +19,7 @@ export function Description({ skill }: { skill: Skill }) {
         {skill.tools.map((name, i) => (
           <li key={name} style={order(i)}>
             {name}
+            {i < skill.tools.length - 1 && <Star className="tl-separator" />}
           </li>
         ))}
       </ul>

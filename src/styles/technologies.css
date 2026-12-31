@@ -44,12 +44,12 @@
   margin-top: 1.4em;
   letter-spacing: -0.025em;
 }
-.tl-tools li:not(:last-child)::after {
-  content: '✳';
+.tl-separator {
   display: inline-block;
-  vertical-align: 0.12em;
-  margin-inline: 0.85em;
-  font-size: 0.68em;
+  width: 0.56em;
+  height: 0.56em;
+  vertical-align: 0.06em;
+  margin-inline: 0.58em;
   color: var(--muted);
 }
 .tl-choice svg {

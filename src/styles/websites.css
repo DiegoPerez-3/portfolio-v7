@@ -21,12 +21,14 @@
   width: 1.5em;
   overflow: visible;
 }
-.sl a:hover,
-.sl button:enabled:hover {
-  color: var(--peach);
-}
-.sl a:hover .o-arrow {
-  transform: translate(3px, -3px);
+@media (hover: hover) and (pointer: fine) {
+  .sl a:hover,
+  .sl button:enabled:hover {
+    color: var(--peach);
+  }
+  .sl a:hover .o-arrow {
+    transform: translate(3px, -3px);
+  }
 }
 .sl .o-arrow {
   transition: transform 250ms var(--ease);
