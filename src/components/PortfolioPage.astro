@@ -5,6 +5,8 @@ import PageScrollbar from '../components/PageScrollbar.astro';
 import pos from '../assets/work/pos-checkout.webp';
 import gastronomy from '../assets/work/gastronomy-program-order.webp';
 import pulso from '../assets/work/pulso-projects.png';
+import coverEs from '../assets/retrato/diegojp-es.png?url';
+import coverEn from '../assets/retrato/diegojp-en.png?url';
 import certificate from '../../Coderhouse.png';
 import certificatePdf from '../../Coderhouse.pdf?url';
 import { translate, type Language, type Screenshots } from '../data/portfolio';
@@ -45,6 +47,7 @@ const images = {
 };
 const title = t('DiegoJP — Desarrollador full stack', 'DiegoJP — Full-Stack Developer');
 const base = import.meta.env.BASE_URL;
+const cover = new URL(t(coverEs, coverEn), Astro.site ?? Astro.url).href;
 const description = t(
   'Desarrollador full stack en Argentina. Aplicaciones web y de escritorio con TypeScript, React y Node.js. Disponible para trabajo remoto con equipos de España y EE. UU.',
   'Full-stack developer based in Argentina. I build web and desktop apps with TypeScript, React and Node.js. Open to remote roles with teams in the US or Spain.',
@@ -71,6 +74,12 @@ const description = t(
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={cover} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <link rel="alternate" hreflang="es" href={base} />
