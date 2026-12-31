@@ -59,7 +59,7 @@
   transition: flex-grow 0.56s var(--ease);
 }
 .sl-persiana .sl-item[data-open='true'] {
-  flex-grow: 3.75;
+  flex-grow: 5;
 }
 .sl-persiana .sl-copy {
   position: absolute;
@@ -165,9 +165,6 @@
     flex-direction: column;
     justify-content: center;
     min-height: 48px;
-  }
-  .sl-persiana .sl-item[data-open='true'] {
-    flex-grow: 5;
   }
   .sl-persiana .sl-copy {
     position: static;

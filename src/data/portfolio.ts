@@ -1,3 +1,4 @@
+import jotaHardware from '../assets/work/jota-hardware.webp?url';
 import pitt from '../assets/work/pitt.webp?url';
 import muruna from '../assets/work/muruna.webp?url';
 import perfumeria from '../assets/work/perfumeria.webp?url';
@@ -177,6 +178,15 @@ export function getProjects(t: Translate): Project[] {
 
 export function getSites(t: Translate) {
   return [
+    {
+      title: 'Jota Hardware',
+      desktop: jotaHardware,
+      url: 'https://jotahardware.pages.dev/',
+      description: t(
+        'Landing page de armado y reparación de PC con pedidos de presupuesto por WhatsApp.',
+        'Landing page for custom PC builds and repairs, with quote requests via WhatsApp.',
+      ),
+    },
     {
       title: 'PITT Burgers',
       desktop: pitt,
